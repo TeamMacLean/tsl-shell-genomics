@@ -208,6 +208,8 @@ Then enter the command:
 
 ``` bash
 $ ls ~
+
+shell_data
 ```
 
 This prints the contents of your home directory, without you needing to type the full path.

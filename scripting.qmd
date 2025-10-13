@@ -236,19 +236,19 @@ It's important to note that both `curl` and `wget` download to the computer that
 
 It is possible to access the NBI server using the Windows navigation system. To do so, you must map the network drive:
 
-1.  Access your computer (by clicking on the computer icon on your desktop) .
-2.  Under the "Computer" tab, use the pull-down menu "Map network drive" and select "Map network drive". This will open a pop-up window asking what network drive you would like to map
-3.  Under "Folder" enter `\\tsl-hpc-data\HPC-Home` and click "Finish".
+1.  Search for the program `Run`.
+2.  Click "open" to run `Run`
+3.  Within the pop-up window type: `\\tsl-hpc-data\HPC-Home` and click "OK".
 4.  You now have access to HPC-Home through the Windows navigation system.
 
 ::: {#fig-access-hpc layout-ncol="2" layout-nrow="2"}
-![Step 1](images/desktop.png){fig-alt="Screencapture of the windows desktop"}
+![Step 1](images/search_Run.png){fig-alt="Screencapture of search function looking for `Run`"}
 
-![Step 2](images/computer04.png){fig-alt="Screen capture of the network mapping"}
+![Step 2](images/Run_pop-up.png){fig-alt="Screen capture of `Run` Pop-up"}
 
-![Step 3](images/network02.png){fig-alt="Screen capture of the network mapping" width="500"}
+![Step 3](images/add_path.png){fig-alt="Screen capture of typed network path" width="500"}
 
-![Step 4](images/access-hpc.png){fig-alt="Screen capture of the network mapping"}
+![Step 4](images/mapped_network.png){fig-alt="Screen capture of the network mapping"}
 
 Screen captures of the steps to map network drive.
 :::

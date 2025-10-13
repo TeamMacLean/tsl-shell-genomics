@@ -10,7 +10,7 @@
 ::: {.callout-tip icon="false"}
 ## 🤔 Questions
 
--   How can I organize my file system for a new bioinformatics project?
+-   How can I organise my file system for a new bioinformatics project?
 -   How can I document my work?
 :::
 
@@ -24,7 +24,7 @@
 
 ## Getting your project started
 
-Project organization is one of the most important parts of a sequencing project, and yet is often overlooked amidst the excitement of getting a first look at new data. Of course, while it's best to get yourself organized before you even begin your analyses, it's never too late to start, either.
+Project organisation is one of the most important parts of a sequencing project, and yet is often overlooked amidst the excitement of getting a first look at new data. Of course, while it's best to get yourself organised before you even begin your analyses, it's never too late to start, either.
 
 You should approach your sequencing project similarly to how you do a biological experiment and this ideally begins with experimental design. We're going to assume that you've already designed a beautiful sequencing experiment to address your biological question, collected appropriate samples, and that you have enough statistical power to answer the questions you're interested in asking. These steps are all incredibly important, but beyond the scope of our course. For all of those steps (collecting specimens, extracting DNA, prepping your samples) you've likely kept a lab notebook that details how and why you did each step. However, the process of documentation doesn't stop at the sequencer!
 
@@ -65,7 +65,7 @@ $ pwd
 ::: {.callout-caution icon="false"}
 ## Exercise
 
-Use the command like to make the following directories:
+Use the command line to make the following directories:
 
 -   `dc_workshop`
 -   `dc_workshop/docs`
@@ -110,7 +110,7 @@ The `docs` folder is the place to store any written analysis of your results, no
 
 When carrying out wet-lab analyses, most scientists work from a written protocol and keep a hard copy of written notes in their lab notebook, including any things they did differently from the written protocol. This detailed record-keeping process is just as important when doing computational analyses. Luckily, it's even easier to record the steps you've carried out computational than it is when working at the bench.
 
-The `history` command is a convenient way to document all the commands you have used while analyzing and manipulating your project files. Let's document the work we have done on our project so far.
+The `history` command is a convenient way to document all the commands you have used while analysing and manipulating your project files. Let's document the work we have done on our project so far.
 
 View the commands that you have used so far during this session using `history`:
 
@@ -129,14 +129,14 @@ $ history | tail -n 7
 ::: {.callout-caution icon="false"}
 ## Exercise
 
-Using your knowledge of the shell, use the append redirect `>>` to create a file called `dc_workshop_log_XXXX_XX_XX.sh` (Use the four-digit year, two-digit month, and two digit day, e.g. `dc_workshop_log_2021_10_27.sh`)
+Using your knowledge of the shell, use the append redirect `>>` to create a file called `dc_workshop_log_XXXX_XX_XX.sh` (Use the four-digit year, two-digit month, and two digit day, e.g. `dc_workshop_log_2025_11_20.sh`)
 :::
 
 ::: {.callout-caution icon="false"}
 ## Solution
 
 ``` bash
-$ history | tail -n 7 >> dc_workshop_log_2022_10_20.sh
+$ history | tail -n 7 >> dc_workshop_log_2025_11_20.sh
 ```
 
 Note we used the last 7 lines as an example, the number of lines may vary.
@@ -145,7 +145,7 @@ Note we used the last 7 lines as an example, the number of lines may vary.
 You may have noticed that your history contains the `history` command itself. To remove this redundancy from our log, let's use the `nano` text editor to fix the file:
 
 ``` bash
-$ nano dc_workshop_log_2022_10_20.sh
+$ nano dc_workshop_log_2025_11_20.sh
 ```
 
 ::: callout-tip
@@ -164,14 +164,14 @@ Although `nano` is useful, it can be frustrating to edit documents, as you can't
 
 Add a date line and comment to the line where you have created the directory. Recall that any text on a line after a `#` is ignored by bash when evaluating the text as code. For example:
 
-    # 2022_10_20   
+    # 2025_11_20   
     # Created sample directories for the course
 
 Next, remove any lines of the history that are not relevant by navigating to those lines and using your delete key. Save your file and close `nano`.
 
 Your file should look something like this:
 
-    # 2022_10_20   
+    # 2025_11_20   
     # Created sample directories for the course
 
     mkdir dc_workshop
@@ -184,13 +184,13 @@ If you keep this file up to date, you can use it to re-do your work on your proj
 ``` bash
 $ rm -r dc_workshop
 $ ls
-shell_data  dc_workshop_log_2022_10_20.sh
+shell_data  dc_workshop_log_2025_11_20.sh
 ```
 
 ``` bash
-$ bash dc_workshop_log_2017_10_27.sh
+$ bash dc_workshop_log_2025_11_20.sh
 $ ls
-shell_data  dc_workshop dc_workshop_log_2017_10_27.sh
+shell_data  dc_workshop dc_workshop_log_2025_11_20.sh
 ```
 
 It's important that we keep our workshop log file outside of our `dc_workshop` directory if we want to use it to recreate our work. It's also important for us to keep it up to date by regularly updating with the commands that we used to generate our results files.
@@ -202,8 +202,8 @@ Congratulations! You've finished your introduction to using the shell for genomi
 ::: callout-important
 ## Key points
 
--   Spend the time to organize your file system when you start a new project. Your future self will thank you!
+-   Spend the time to organise your file system when you start a new project. Your future self will thank you!
 -   Always save a write-protected copy of your raw data.
 :::
 
-If you want to read more about how to organise your project, you can read the [Quick Guide to Organizing Computational Biology Projects](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000424) [@noble2009organization].
+If you want to read more about how to organise your project, you can read the [Quick Guide to Organising Computational Biology Projects](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000424) [@noble2009organization].

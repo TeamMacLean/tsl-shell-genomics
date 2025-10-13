@@ -61,8 +61,8 @@ This command:
 
 ``` bash
 $ ls /usr/bin/*.sh
-/usr/bin/gettext.sh   /usr/bin/lprsetup.sh          /usr/bin/unix-lpr.sh
-/usr/bin/lesspipe.sh  /usr/bin/setup-nsssysinit.sh
+/usr/bin/gettext.sh   /usr/bin/rescan-scsi-bus.sh   /usr/bin/source-highlight-esc.sh
+/usr/bin/lesspipe.sh  /usr/bin/setup-nsssysinit.sh  /usr/bin/src-hilite-lesspipe.sh
 ```
 
 Lists every file in `/usr/bin` that ends in the characters `.sh`. Note that the output displays **full** paths to files, since each result starts with `/`.
@@ -350,33 +350,59 @@ SRR098026-backup.fastq
 
 ### File Permissions {#sec-file-permissions}
 
-We've now made a backup copy of our file, but just because we have two copies, it doesn't make us safe. We can still accidentally delete or overwrite both copies. To make sure we can't accidentally mess up this backup file, we're going to change the permissions on the file so that we're only allowed to read (i.e. view) the file, not write to it (i.e. make new changes).
+We've now made a backup copy of our file, but just because we have two copies, it doesn't make us safe. We can still accidentally delete or overwrite both copies. To make sure we can't accidentally mess up this backup file, we're going to change the permissions on the directory containing our back up so that we're only allowed to read (i.e. view) the file, not write to it (i.e. make new changes).
 
-View the current permissions on a file using the `-l` (long) flag for the `ls` command:
+View the current permissions on the directory `backup` using the `-l` (long) flag for the `ls` command:
 
 ``` bash
-$ ls -l
--rwx------ 1 [username] TSL_20 43332 Aug 11 13:58 SRR098026-backup.fastq
+$ cd ..
+$ ls -l backup
+drwxrwx--- 2 [username] TSL_20 43332 Aug 11 13:58 backup
 ```
 
-The first part of the output for the `-l` flag gives you information about the file's current permissions. There are ten slots in the permissions list. The first character in this list is related to file type, not permissions, so we'll ignore it for now. The next three characters relate to the permissions that the file owner has, the next three relate to the permissions for group members, and the final three characters specify what other users outside of your group can do with the file. We're going to concentrate on the three positions that deal with your permissions (as the file owner).
+The first part of the output for the `-l` flag gives you information about the file's current permissions. There are ten slots in the permissions list. The first character in this list is related to file type, not permissions.  In this case we see a `d` which tells us this is a directory.  If it was `-` then we would know it was a file.
+
+The next three characters relate to the permissions that the directory owner has, the next three relate to the permissions for group members, and the final three characters specify what other users outside of your group can do with the directory. We're going to concentrate on the three positions that deal with your permissions (as the directory owner e.g. User).
 
 ![](https://datacarpentry.org/shell-genomics/fig/rwx_figure.svg)
 
-Here the three positions that relate to the file owner are `rw-`. The `r` means that you have permission to read the file, the `w` indicates that you have permission to write to (i.e. make changes to) the file, and the third position is a `-`, indicating that you don't have permission to carry out the ability encoded by that space (this is the space where `x` or executable ability is stored, we'll talk more about this in @sec-writing-scripts-and-working-with-data.
+Here the three positions that relate to the directory owner are `rwx`. The `r` means that you have permission to read the directory, the `w` indicates that you have permission to write to (i.e. make changes to) the file, and the third position `x`, indicating that you have permission to carry out the ability to execute e.g. run files in the directory. We'll talk more about this in @sec-writing-scripts-and-working-with-data.
 
-Our goal for now is to change permissions on this file so that you no longer have `w` or write permissions. We can do this using the `chmod` (change mode) command and subtracting (`-`) the write permission `-w`.
+Where you see `-`, indicates that the user, group or other does not have permission to perform the action encoded by that space.  Therefore, in our case the "Other" group does not have permission to read, write or execute within this directory.
 
-    $ chmod u-w SRR098026-backup.fastq
-    $ ls -l 
-    -rwx------ 1 [username] TSL_20 43332 Aug 11 13:58 SRR098026-backup.fastq
+Our goal for now is to change permissions on this directory so that you no longer have `w` or write permissions. We can do this using the `chmod` (change mode) command and subtracting (`-`) the write permission `-w`.
+
+```bash
+$ chmod -c u-w backup
+mode of 'backup' changed from 0770 (rwxrwx---) to 0570 (r-xrwx---)
+```
+
+To confirm this change has occurred, you can use `ls`
+
+```bash
+$ ls -l 
+dr-xrwx--- 1 [username] TSL_20 43332 Aug 11 13:58 SRR098026-backup.fastq
+```
+
+Except on our filesystem, we cannot change the permissions for user and group. We can test this by changing the permissions again, this time for "Other" or `o` and add the ability to write or `w`.
+
+```bash
+$ chmod -c o+w backup
+mode of 'backup' changed from 0770 (rwxrwx---) to 0772 (rwxrwx-w-)
+
+$ ls -l
+drwxrwx-w- 1 [username] TSL_20 43332 Aug 11 13:59 backup
+```
 
 ### Removing
 
-To prove to ourselves that you no longer have the ability to modify this file, try deleting it with the `rm` command:
+Though this doesn't work on our system, you ought not be able to remove the file.  One way to simulate this is to add the `-i` flag.  
+
+So, to prove to ourselves that you no longer have the ability to modify this file, try deleting it with the `rm` command:
 
 ``` bash
-$ rm SRR098026-backup.fastq
+$ cd backup
+$ rm -i SRR098026-backup.fastq
 ```
 
 You'll be asked if you want to override your file permissions:
@@ -421,8 +447,8 @@ Starting in the `shell_data/untrimmed_fastq/` directory, do the following:
     It's always a good idea to check your work with `ls -l backup`. You should see something like:
 
 ``` bash
--rwxr--r-- 1 jegoussc TSL_20 47552 Aug 11 14:08 SRR097977-backup.fastq
--rwxr--r-- 1 jegoussc TSL_20 43332 Aug 11 14:08 SRR098026-backup.fastq
+-rwxr--r-- 1 [username] TSL_20 47552 Aug 11 14:08 SRR097977-backup.fastq
+-rwxr--r-- 1 [username] TSL_20 43332 Aug 11 14:08 SRR098026-backup.fastq
 ```
 :::
 

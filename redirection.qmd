@@ -123,18 +123,18 @@ The prompt should sit there a little bit, and then it should look like nothing h
 
 We can check the number of lines in our new file using a command called `wc`. `wc` stands for **word count**. This command counts the number of words, lines, and characters in a file. The FASTQ file may change over time, so given the potential for updates, make sure your file matches your instructor's output.
 
-As of Sept. 2020, wc gives the following output:
+As of October 2025, wc gives the following output:
 
 ``` bash
 $ wc bad_reads.txt
-802    1338   24012 bad_reads.txt
+537  1073 23217 bad_reads.txt
 ```
 
 This will tell us the number of lines, words and characters in the file. If we want only the number of lines, we can use the `-l` flag for `lines`.
 
 ``` bash
 $ wc -l bad_reads.txt
-802 bad_reads.txt
+537 bad_reads.txt
 ```
 
 ::: {.callout-caution icon="false"}
@@ -174,7 +174,7 @@ $ wc -l bad_reads.txt
 ```
 :::
 
-We might want to search multiple FASTQ files for sequences that match our search pattern. However, we need to be careful, because each time we use the `>` command to redirect output to a file, the new output will replace the output that was already present in the file. This is called "overwriting" and, just like you don't want to overwrite your video recording of your kid's first birthday party, you also want to avoid overwriting your data files.
+We might want to search multiple FASTQ files for sequences that match our search pattern. However, we need to be careful, because each time we use the `>` command to redirect output to a file, the new output will replace the output that was already present in the file. This is called "overwriting" and, just like you don't want to overwrite your perfectly curated CV, you also want to avoid overwriting your data files.
 
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN SRR098026.fastq > bad_reads.txt
@@ -194,13 +194,13 @@ We can avoid overwriting our files by using the command `>>`. `>>` is known as t
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN SRR098026.fastq > bad_reads.txt
 $ wc -l bad_reads.txt
-802 bad_reads.txt
+537 bad_reads.txt
 ```
 
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN SRR097977.fastq >> bad_reads.txt
 $ wc -l bad_reads.txt
-802 bad_reads.txt
+537 bad_reads.txt
 ```
 
 The output of our second call to `wc` shows that we have not overwritten our original data.
@@ -210,7 +210,7 @@ We can also do this with a single line of code by using a wildcard:
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN *.fastq > bad_reads.txt
 $ wc -l bad_reads.txt
-802 bad_reads.txt
+537 bad_reads.txt
 ```
 
 ::: {.callout-note collapse="true"}
@@ -248,16 +248,16 @@ If we don't want to create a file before counting lines of output from our `grep
 $ grep -B1 -A2 NNNNNNNNNN SRR098026.fastq | wc -l 
 ```
 
-Because we asked `grep` for all four lines of each FASTQ record, we need to divide the output by four to get the number of sequences that match our search pattern. Since 802 / 4 = 200.5 and we are expecting an integer number of records, there is something added or missing in `bad_reads.txt`. If we explore `bad_reads.txt` using `less`, we might be able to notice what is causing the uneven number of lines. Luckily, this issue happens by the end of the file so we can also spot it with `tail`.
+Because we asked `grep` for all four lines of each FASTQ record, we need to divide the output by four to get the number of sequences that match our search pattern. Since 537 / 4 = 134.25 and we are expecting an integer number of records, there is something added or missing in `bad_reads.txt`. If we explore `bad_reads.txt` using `less`, we might be able to notice what is causing the uneven number of lines. Luckily, this issue happens by the end of the file so we can also spot it with `tail`.
 
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN SRR098026.fastq > bad_reads.txt
 $ tail bad_reads.txt
+#!!!!!!!!!##########!!!!!!!!!!##!#!
 @SRR098026.133 HWUSI-EAS1599_1:2:1:0:1978 length=35
 ANNNNNNNNNTTCAGCGACTNNNNNNNNNNGTNGN
 +SRR098026.133 HWUSI-EAS1599_1:2:1:0:1978 length=35
 #!!!!!!!!!##########!!!!!!!!!!##!#!
---
 --
 @SRR098026.177 HWUSI-EAS1599_1:2:1:1:2025 length=35
 CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
@@ -265,7 +265,7 @@ CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
 #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ```
 
-The fifth and six lines in the output display "--" which is the default action for `grep` to separate groups of lines matching the pattern, and indicate groups of lines which did not match the pattern so are not displayed. To fix this issue, we can redirect the output of grep to a second instance of `grep` as follows.
+The sixth line in the output display "--" which is the default action for `grep` to separate groups of lines matching the pattern, and indicate groups of lines which did not match the pattern so are not displayed. To fix this issue, we can redirect the output of grep to a second instance of `grep` as follows.
 
 ``` bash
 $ grep -B1 -A2 NNNNNNNNNN SRR098026.fastq | grep -v '^--' > bad_reads.fastq
@@ -296,7 +296,7 @@ None of the command line programs we've been learning do anything all that impre
 
 # File manipulation and more practices with pipes
 
-To practice a bit more with the tools we've added to our tool kit so far and learn a few extra ones you can follow [this extra lesson](https://datacarpentry.org/shell-genomics/Extra_lesson/index.html) which uses the SRA metadata file.
+To practice a bit more with the tools we've added to our tool kit so far and learn a few extra ones you can follow [this extra lesson](https://datacarpentry.github.io/shell-genomics/Extra_lesson.html) which uses the SRA metadata file.
 
 ## Writing for loops
 
