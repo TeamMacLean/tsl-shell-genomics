@@ -443,7 +443,7 @@ Starting in the `shell_data/untrimmed_fastq/` directory, do the following:
 1.  `rm -r backup`
 2.  `cp SRR098026.fastq SRR098026-backup.fastq` and `cp SRR097977.fastq SRR097977-backup.fastq`
 3.  `mkdir backup` and `mv *-backup.fastq backup`
-4.  `chmod go-r backup/*-backup.fastq`\
+4.  `chmod go+r backup/*-backup.fastq`\
     It's always a good idea to check your work with `ls -l backup`. You should see something like:
 
 ``` bash

@@ -25,6 +25,13 @@
 -   Demonstrate the use of tab completion, and explain its advantages.
 :::
 
+::: callout-important
+## Read Documentation - DO NOT ATTEMPT BEFORE WORKSHOP
+
+We advise that users read through this documentation before the official workshop, but please do not connect to the HPC or attempt the commands.  All users must have an HPC induction before using the HPC, which this workshop will serve as.
+:::
+
+
 ## What is a shell and why should I care?
 
 A *shell* is a computer program that presents a command line interface which allows you to control your computer using commands entered with a keyboard instead of controlling graphical user interfaces (GUIs) with a mouse/keyboard/touchscreen combination.
