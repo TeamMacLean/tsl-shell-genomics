@@ -47,11 +47,7 @@ With this in mind, let's have a look at the best practices for documenting your 
 In this exercise we will setup a file system for the project we will be working on during this workshop.
 
 ::: callout-warning
-Make sure you are connected to the remote server:
-
-``` bash
-$ ssh [username]@hpc.nbi.ac.uk
-```
+Make sure you have the terminal open on the remote computer. If Colab has disconnected since the last lesson, run the setup cell in the course notebook again and reopen the terminal.
 :::
 
 We will start by creating a directory that we can use for the rest of the workshop. First navigate to your home directory. Then confirm that you are in the correct directory using the `pwd` command.
@@ -59,7 +55,7 @@ We will start by creating a directory that we can use for the rest of the worksh
 ``` bash
 $ cd
 $ pwd
-/hpc-home/[username]/
+/home/student
 ```
 
 ::: {.callout-caution icon="false"}

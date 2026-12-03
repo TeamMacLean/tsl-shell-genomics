@@ -25,13 +25,6 @@
 -   Demonstrate the use of tab completion, and explain its advantages.
 :::
 
-::: callout-important
-## Read Documentation - DO NOT ATTEMPT BEFORE WORKSHOP
-
-We advise that users read through this documentation before the official workshop, but please do not connect to the HPC or attempt the commands.  All users must have an HPC induction before using the HPC, which this workshop will serve as.
-:::
-
-
 ## What is a shell and why should I care?
 
 A *shell* is a computer program that presents a command line interface which allows you to control your computer using commands entered with a keyboard instead of controlling graphical user interfaces (GUIs) with a mouse/keyboard/touchscreen combination.
@@ -52,78 +45,35 @@ In this lesson you will learn how to use the command line interface to move arou
 
 ## How to access the UNIX based shell
 
-The Terminal is a window into which we will use to type commands in and thereby access the shell.  Note Windows has two shells, a UNIX based one and a Windows Poweshell. When we mention the Terminal and shell, we mean a UNIX based shell.
+The Terminal is a window into which we will use to type commands in and thereby access the shell. UNIX shells are widely used and are the primary shell for command-line tools.
 
-UNIX shells are widely used and are the primary shell for command-line tools.
+Mac and Linux machines use a UNIX shell by default, through a program called "Terminal". Windows has a shell of its own, the Windows Powershell, and needs a separate program to provide a UNIX based one. When we mention the Terminal and shell, we mean a UNIX based shell.
 
-### Windows {#sec- collapse="true"}
+So that everyone has the same set-up, and nobody has to install anything, we will not use the shell on your own computer in this course.
 
-If you're using Windows, you need to use a separate program to access the a UNIX shell. You can use [MobaXterm](https://mobaxterm.mobatek.net/), a terminal for Windows, that is already installed on your machine.
+## How to access the remote computer
 
-1.  Click on the MobaXterm icon on your desktop.
-2.  Select `Start local terminal`
+To save time, we are going to be working on a remote computer where all the necessary data and software are available.
 
-![](images/windows-desktop.png){alt="Click the icon shortcut" fig-alt="Windows Desktop Screencapture" width="100%"}
+When we say a 'remote computer', we are talking about a computer that is not the one you are working on right now. You will access a remote computer where everything is prepared for the lesson, and control it from your web browser.
 
-![](images/mobaxterm-opening.png){alt="Start local terminal" fig-alt="Mobaxterm opening screen capture" width="100%"}
+We will learn the basics of the shell by manipulating some data files. We will also be using several bioinformatic packages in later lessons and installing all of the software would take up even more time. A 'ready-to-go' computer allows us to focus on learning.
 
-![](images/mobaxterm-terminal.png){alt="MobaXterm local terminal" fig-alt="Mobaxterm terminal screen capture" width="100%"}
+The remote computer is provided by [Google Colab](https://colab.research.google.com/), a free service that lends you a Linux computer for a few hours at a time. You need a Google account to use it.
 
-### MacOS {collapse="true"}
+1.  Open the [course notebook](https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/colab-conversion/colab/shell_genomics.ipynb){target="_blank"}. Sign in with your Google account if you are asked to.
+2.  Run the setup cell by clicking its play button. Colab may warn you that the notebook was not written by Google: choose "Run anyway". Setup takes about a minute and is finished when you see the word `Ready`.
+3.  Click `Terminal` at the bottom left of the Colab window.
 
-On a Mac or Linux machine, you can access a shell through a program called "Terminal", which is already available on your computer.  Linux and Mac machines use UNIX shell by default.
+A panel opens containing the terminal. You are now logged in to the remote computer, as a user called `student`.
 
-![](images/mac-launchpad-term.png){alt="MobaXterm local terminal" fig-alt="Lauchpad" width="100%"}
+::: callout-note
+## Colab computers are temporary
 
-::: {#mac-terminals layout-ncol="2"}
-![Terminal](images/mac-terminal.png)
-
-![iTerm](images/mac-iterm.png)
+Colab gives you a fresh computer each time you connect, and takes it away if you leave it idle for a while or close the page. If the terminal stops responding, run the setup cell again and reopen the terminal. The course data will be put back, but files you made yourself will be gone.
 :::
 
-## How to access the remote server
-
-To save time, we are going to be working on a remote server where all the necessary data and software available. 
-
-When we say a 'remote sever', we are talking about a computer that is not the one you are working on right now. You will access the remote server where everything is prepared for the lesson. 
-
-We will learn the basics of the shell by manipulating some data files. Some of these files are very large, and would take time to download to your computer. We will also be using several bioinformatic packages in later lessons and installing all of the software would take up even more time. A 'ready-to-go' server allows us to focus on learning.
-
-![](images/hpc-overview.png)
-
-The remote server is a [computer cluster](https://en.wikipedia.org/wiki/Computer_cluster) used for high performance computing (HPC) for the Norwich BioScience Institutes (NBI). You can log into the remote server using the command `ssh`, your username and the address of the server `hpc.nbi.ac.uk` (make sure to replace `[username]` by your actual TSL username).
-
-``` bash
-ssh [username]@hpc.nbi.ac.uk
-```
-
-You must then input your password.
-
-::: {#ssh layout-ncol="2"}
-![Windows](images/ssh-hpc-nbi.png)
-
-![MacOS](images/ssh-hpc-nbi-mac.png)
-:::
-
-::: {.callout-note collapse="true"}
-## Save your password for later
-
-MobaXterm will offer for you to save your password. It is up to you to do so.
-
-![Windows](images/password-save.png){fig-align="center" width="500"}
-
-![Applying a Master Password](images/master-password.png){fig-align="center" width="500"}
-:::
-
-After entering your password, you will be logged onto the server and see the welcome message as seen in the screen capture below:
-
-::: {#welcome-hpc layout-ncol="2"}
-![Windows](images/welcome-to-nbi-hpc.png)
-
-![MacOS](images/welcome-to-nbi-hpc-mac.png)
-:::
-
-This welcome message provides a lot of information about the remote server that you're logging into. We're not going to use most of this information for our workshop, so you can clear your screen using the `clear` command.
+The terminal may already have some text in it. To give yourself a fresh screen you can use the `clear` command.
 
 Type the word `clear` into the terminal and press the `Enter` key.
 
@@ -149,13 +99,15 @@ The dollar sign is a **prompt**, which shows us that the shell is waiting for in
 $
 ```
 
+In our terminal the prompt has some information in front of the dollar sign: your user name, the name of the computer and the directory you are in. It looks something like `student@1a2b3c4d5e6f:~$`. In these lessons we show only the `$`.
+
 ### Print working directory
 
-Let's find out where we are by running a command called `pwd` (which stands for "**p**rint **w**orking **d**irectory"). At any moment, our **current working directory** is our current default directory, i.e., the directory that the computer assumes we want to run commands in, unless we explicitly specify something else. Here, the computer's response is `/hpc-home/[username]`, which is the top level directory within our server:
+Let's find out where we are by running a command called `pwd` (which stands for "**p**rint **w**orking **d**irectory"). At any moment, our **current working directory** is our current default directory, i.e., the directory that the computer assumes we want to run commands in, unless we explicitly specify something else. Here, the computer's response is `/home/student`, which is your home directory on the remote computer:
 
 ``` bash
 $ pwd
-/hpc-home/[username]
+/home/student
 ```
 
 ### Listing
@@ -164,34 +116,10 @@ Let's look at how our file system is organised. We can see what files and subdir
 
 ``` bash
 $ ls
-```
-
-`ls` prints the names of the files and directories in the current directory in alphabetical order, arranged neatly into columns. We'll be working within the `shell_data` subdirectory, and creating new subdirectories, throughout this workshop.
-
-### Make new directory
-
-Let's make a new directory (folder) called `shell_data` for today's session using the command `mkdir` for "**m**a**k**e **dir**ectory":
-
-``` bash
-$ mkdir shell_data
-```
-
-Now let's see our new directory using the listing command `ls`:
-
-``` bash
-$ ls
 shell_data
 ```
 
-### Copy directory
-
-Our `shell_data` directory is empty. Let's copy a directory called `shell_data` from a shared data location on the HPC using the command `cp` for "**c**o**p**y". The flag `-r` stands for "recursive" and specifies that we want to copy the full content of the directory `shell_data`:
-
-``` bash
-$ cp -r /tsl/data/shell_data/ /hpc-home/[username]/
-```
-
-Now our directory `shell_data` will be populate with the items within the `shell_data` directory we just copied.  Note, we didn't need to have a directory called `shell_data` already located within our home directory, we could just use the command above and it would copy the directory regardless.
+`ls` prints the names of the files and directories in the current directory in alphabetical order, arranged neatly into columns. There is one item here, `shell_data`, which was put there for you when you ran the setup. We'll be working within the `shell_data` subdirectory, and creating new subdirectories, throughout this workshop.
 
 ### Change directory
 
@@ -205,12 +133,12 @@ Now we can use the command `pwd` to print the current working directory, to conf
 
 ``` bash
 $ pwd
-/hpc-home/[username]/shell_data
+/home/student/shell_data
 ```
 
 ### Flags
 
-Earlier, we used the flag `-r` with the `cp` command. Let's have a look at the content of the directory now. We can make the `ls` output more comprehensible by using the **flag** `-F`, which tells `ls` to add a trailing `/` to the names of directories:
+Most commands can be given **flags** (also called options), which change what they do. Let's have a look at the content of the directory now. We can make the `ls` output more comprehensible by using the **flag** `-F`, which tells `ls` to add a trailing `/` to the names of directories:
 
 ``` bash
 $ ls -F
@@ -250,7 +178,7 @@ Let's go into the `untrimmed_fastq` directory and see what is in there.
 ``` bash
 $ cd untrimmed_fastq
 $ ls -F
-SRR097977.fastq*  SRR098026.fastq*
+SRR097977.fastq  SRR098026.fastq
 ```
 
 This directory contains two files with `.fastq` extensions. FASTQ is a format for storing information about sequencing reads and their quality. We will be learning more about FASTQ files in a later lesson.

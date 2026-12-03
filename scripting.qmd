@@ -140,10 +140,10 @@ First, let's look at the current permissions.
 
 ``` bash
 $ ls -l bad-reads-script.sh
--rwx------ 1 [username] TSL_20 100 Aug 11 14:38 bad-reads-script.sh
+-rw-rw-r-- 1 student student 76 Dec  3 15:53 bad-reads-script.sh
 ```
 
-We see that it says `-rwx------`. This shows that the file can be read, modified and executed by you the file owner (you). We want to change these permissions so that the file can be executed as a program by anyone (groups and other users). We use the command `chmod` like we did earlier when we removed write permissions. Here we are adding (`+`) executable permissions (`+x`).
+We see that it says `-rw-rw-r--`. This shows that the file can be read and modified by you, the file owner, but there is no `x` anywhere, so nobody can execute it. We want to change these permissions so that the file can be executed as a program. We use the command `chmod` like we did earlier when we removed write permissions. Here we are adding (`+`) executable permissions (`+x`).
 
 ``` bash
 $ chmod +x bad-reads-script.sh
@@ -153,10 +153,10 @@ Now let's look at the permissions again.
 
 ``` bash
 $ ls -l bad-reads-script.sh
--rwx--x--x 1 [username] TSL_20 100 Aug 11 14:38 bad-reads-script.sh
+-rwxrwxr-x 1 student student 76 Dec  3 15:53 bad-reads-script.sh
 ```
 
-Now we see that it says `-rwx–x--x`. The `x`'s that are there now tell us we can run it as a program. So, let's try it! We'll need to put `./` at the beginning so the computer knows to look here in this directory for the program.
+Now we see that it says `-rwxrwxr-x`. The `x`'s that are there now tell us we can run it as a program. So, let's try it! We'll need to put `./` at the beginning so the computer knows to look here in this directory for the program.
 
     $ ./bad-reads-script.sh
 
@@ -166,18 +166,7 @@ You will learn more about writing scripts in a later lesson.
 
 ## **Moving and Downloading Data**
 
-So far, we've worked with data that is already on the remote server. Usually, however, most analyses begin with moving data onto your directories on a server. Below we'll show you some commands to download data onto your instance, or to move data between your computer and the cloud.
-
-::: callout-warning
-## No internet on HPC
-
-The HPC is not connected to the internet for security reasons so you must log out of the HPC to download files on your own device. Then the files can be transferred to the HPC.
-
-``` bash
-$ logout
-Connection to hpc.nbi.ac.uk closed.
-```
-:::
+So far, we've worked with data that is already on the remote computer. Usually, however, most analyses begin with moving data onto the computer you are working on. Below we'll show you some commands to download data onto the remote computer, and how to move files between it and your own computer.
 
 ### **Getting data from the cloud**
 
@@ -200,58 +189,48 @@ $ which wget
 
 `which` is a BASH program that looks through everything you have installed, and tells you what folder it is installed to. If it can't find the program you asked for, it returns nothing, i.e. gives you no results.
 
-On Mac OSX, you'll likely get the following output:
+If a program is installed you will see where, like this:
 
 ``` bash
 $ which curl
 /usr/bin/curl
 ```
 
+If it is not, you get nothing back, like this:
+
 ``` bash
 $ which wget
 $
 ```
 
-This output means that you have `curl` installed, but not `wget`.
+Output like this would mean that you have `curl` installed, but not `wget`. Many computers have only one of the two.
 
 Once you know whether you have `curl` or `wget`, use one of the following commands to download the file:
 
 ``` bash
-$ cd MyDocuments  # directory on your local machine
+$ cd
 $ wget ftp://ftp.ensemblgenomes.org/pub/release-37/bacteria/species_EnsemblBacteria.txt
 ```
 
 or
 
 ``` bash
-$ cd MyDocuments
+$ cd
 $ curl -O ftp://ftp.ensemblgenomes.org/pub/release-37/bacteria/species_EnsemblBacteria.txt
 ```
 
 Since we wanted to *download* the file rather than just view it, we used `wget` without any modifiers. With `curl` however, we had to use the -O flag, which simultaneously tells `curl` to download the page instead of showing it to us **and** specifies that it should save the file using the same name it had on the server: species_EnsemblBacteria.txt
 
-It's important to note that both `curl` and `wget` download to the computer that the command line belongs to. So, if you are logged into AWS on the command line and execute the `curl` command above in the AWS terminal, the file will be downloaded to your AWS machine, not your local one.
+It's important to note that both `curl` and `wget` download to the computer that the command line belongs to. So, because you ran the command above in the terminal of the remote computer, the file has been downloaded to the remote computer, not to the one in front of you.
 
-### **Moving files between your laptop and the server**
+### **Moving files between your laptop and the remote computer**
 
-It is possible to access the NBI server using the Windows navigation system. To do so, you must map the network drive:
+Colab can show you the files on the remote computer and move them to and from your own computer.
 
-1.  Search for the program `Run`.
-2.  Click "open" to run `Run`
-3.  Within the pop-up window type: `\\tsl-hpc-data\HPC-Home` and click "OK".
-4.  You now have access to HPC-Home through the Windows navigation system.
-
-::: {#fig-access-hpc layout-ncol="2" layout-nrow="2"}
-![Step 1](images/search_Run.png){fig-alt="Screencapture of search function looking for `Run`"}
-
-![Step 2](images/Run_pop-up.png){fig-alt="Screen capture of `Run` Pop-up"}
-
-![Step 3](images/add_path.png){fig-alt="Screen capture of typed network path" width="500"}
-
-![Step 4](images/mapped_network.png){fig-alt="Screen capture of the network mapping"}
-
-Screen captures of the steps to map network drive.
-:::
+1.  Click the folder icon on the left of the Colab window to open the file browser.
+2.  The file browser starts in a directory called `content`. Click the folder icon with an upward arrow to go up to the root directory, then open `home` and `student` to reach your home directory.
+3.  To download a file to your own computer, right-click it and choose "Download".
+4.  To upload a file, right-click the directory you want it in and choose "Upload".
 
 ## Summary
 

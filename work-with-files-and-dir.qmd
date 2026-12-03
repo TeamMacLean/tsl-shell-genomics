@@ -356,11 +356,14 @@ View the current permissions on the directory `backup` using the `-l` (long) fla
 
 ``` bash
 $ cd ..
-$ ls -l backup
-drwxrwx--- 2 [username] TSL_20 43332 Aug 11 13:58 backup
+$ ls -l
+total 96
+-rw-r--r-- 1 student student 47552 Dec  3 15:51 SRR097977.fastq
+-rw-r--r-- 1 student student 43332 Dec  3 15:51 SRR098026.fastq
+drwxrwxr-x 2 student student  4096 Dec  3 15:51 backup
 ```
 
-The first part of the output for the `-l` flag gives you information about the file's current permissions. There are ten slots in the permissions list. The first character in this list is related to file type, not permissions.  In this case we see a `d` which tells us this is a directory.  If it was `-` then we would know it was a file.
+The first part of the output for the `-l` flag gives you information about the file's current permissions. There are ten slots in the permissions list. The first character in this list is related to file type, not permissions.  In the last line we see a `d` which tells us that `backup` is a directory.  If it was `-` then we would know it was a file.
 
 The next three characters relate to the permissions that the directory owner has, the next three relate to the permissions for group members, and the final three characters specify what other users outside of your group can do with the directory. We're going to concentrate on the three positions that deal with your permissions (as the directory owner e.g. User).
 
@@ -368,50 +371,54 @@ The next three characters relate to the permissions that the directory owner has
 
 Here the three positions that relate to the directory owner are `rwx`. The `r` means that you have permission to read the directory, the `w` indicates that you have permission to write to (i.e. make changes to) the file, and the third position `x`, indicating that you have permission to carry out the ability to execute e.g. run files in the directory. We'll talk more about this in @sec-writing-scripts-and-working-with-data.
 
-Where you see `-`, indicates that the user, group or other does not have permission to perform the action encoded by that space.  Therefore, in our case the "Other" group does not have permission to read, write or execute within this directory.
+Where you see `-`, indicates that the user, group or other does not have permission to perform the action encoded by that space.  Therefore, in our case the "Other" group has permission to read and execute within this directory, but not to write to it.
 
-Our goal for now is to change permissions on this directory so that you no longer have `w` or write permissions. We can do this using the `chmod` (change mode) command and subtracting (`-`) the write permission `-w`.
+Our goal for now is to change permissions on this directory so that you no longer have `w` or write permissions. We can do this using the `chmod` (change mode) command and subtracting (`-`) the write permission `-w`. The `u` means that we are changing the permissions of the user who owns the directory, which is you.
 
 ```bash
 $ chmod -c u-w backup
-mode of 'backup' changed from 0770 (rwxrwx---) to 0570 (r-xrwx---)
+mode of 'backup' changed from 0775 (rwxrwxr-x) to 0575 (r-xrwxr-x)
 ```
 
 To confirm this change has occurred, you can use `ls`
 
 ```bash
 $ ls -l 
-dr-xrwx--- 1 [username] TSL_20 43332 Aug 11 13:58 SRR098026-backup.fastq
-```
-
-Except on our filesystem, we cannot change the permissions for user and group. We can test this by changing the permissions again, this time for "Other" or `o` and add the ability to write or `w`.
-
-```bash
-$ chmod -c o+w backup
-mode of 'backup' changed from 0770 (rwxrwx---) to 0772 (rwxrwx-w-)
-
-$ ls -l
-drwxrwx-w- 1 [username] TSL_20 43332 Aug 11 13:59 backup
+total 96
+-rw-r--r-- 1 student student 47552 Dec  3 15:51 SRR097977.fastq
+-rw-r--r-- 1 student student 43332 Dec  3 15:51 SRR098026.fastq
+dr-xrwxr-x 2 student student  4096 Dec  3 15:51 backup
 ```
 
 ### Removing
 
-Though this doesn't work on our system, you ought not be able to remove the file.  One way to simulate this is to add the `-i` flag.  
-
-So, to prove to ourselves that you no longer have the ability to modify this file, try deleting it with the `rm` command:
+To prove to ourselves that you no longer have the ability to modify this directory, try deleting the file inside it with the `rm` command:
 
 ``` bash
-$ cd backup
-$ rm -i SRR098026-backup.fastq
+$ rm backup/SRR098026-backup.fastq
 ```
 
-You'll be asked if you want to override your file permissions:
+The computer refuses, because removing a file is a change to the directory that holds it:
 
 ``` bash
-rm: remove regular file ‘SRR098026-backup.fastq’?
+rm: cannot remove 'backup/SRR098026-backup.fastq': Permission denied
 ```
 
-You should enter `n` for no. If you enter `n` (for no), the file will not be deleted. If you enter `y`, you will delete the file. This gives us an extra measure of security, as there is one more step between us and deleting our data files.
+This gives us an extra measure of security, as there is one more step between us and deleting our data files. To delete the file we first have to give ourselves write permission again, this time adding (`+`) it:
+
+``` bash
+$ chmod -c u+w backup
+mode of 'backup' changed from 0575 (r-xrwxr-x) to 0775 (rwxrwxr-x)
+```
+
+Now we can remove the file. If you would like the computer to check with you first, add the `-i` flag:
+
+``` bash
+$ rm -i backup/SRR098026-backup.fastq
+rm: remove regular file 'backup/SRR098026-backup.fastq'?
+```
+
+If you enter `n` (for no), the file will not be deleted. If you enter `y`, you will delete the file. Enter `n` for now.
 
 **Important**: The `rm` command permanently removes the file. Be careful with this command. It doesn't just nicely put the files in the Trash. They're really gone.
 
@@ -420,7 +427,6 @@ By default, `rm` will not delete directories. You can tell `rm` to delete a dire
 Enter the following command:
 
 ``` bash
-$ cd ..
 $ rm -r backup
 ```
 
@@ -434,7 +440,7 @@ Starting in the `shell_data/untrimmed_fastq/` directory, do the following:
 1.  Make sure that you have deleted your backup directory and all files it contains.
 2.  Create a backup of each of your FASTQ files using `cp`. (Note: You'll need to do this individually for each of the two FASTQ files. We haven't learned yet how to do this with a wildcard.)
 3.  Use a wildcard to move all of your backup files to a new backup directory.
-4.  Change the permissions on all of your backup files to allow groups and other users to read these files.
+4.  Change the permissions on all of your backup files to be write-protected.
 :::
 
 ::: {.callout-caution collapse="true" icon="false"}
@@ -443,12 +449,12 @@ Starting in the `shell_data/untrimmed_fastq/` directory, do the following:
 1.  `rm -r backup`
 2.  `cp SRR098026.fastq SRR098026-backup.fastq` and `cp SRR097977.fastq SRR097977-backup.fastq`
 3.  `mkdir backup` and `mv *-backup.fastq backup`
-4.  `chmod go+r backup/*-backup.fastq`\
+4.  `chmod -w backup/*-backup.fastq`\
     It's always a good idea to check your work with `ls -l backup`. You should see something like:
 
 ``` bash
--rwxr--r-- 1 [username] TSL_20 47552 Aug 11 14:08 SRR097977-backup.fastq
--rwxr--r-- 1 [username] TSL_20 43332 Aug 11 14:08 SRR098026-backup.fastq
+-r--r--r-- 1 student student 47552 Dec  3 15:51 SRR097977-backup.fastq
+-r--r--r-- 1 student student 43332 Dec  3 15:51 SRR098026-backup.fastq
 ```
 :::
 

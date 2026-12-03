@@ -1,7 +1,7 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(pushed; CI passing; waiting for the maintainer's Colab trial).
+(pushed; CI passing; lesson text edited; waiting for a second Colab trial after decision 14).
 Last updated 2026-12-03.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -70,7 +70,14 @@ All taken by the maintainer on 2026-12-03.
 13. **Git on the conversion branch:** commit locally in small steps; push only when the maintainer
     says. The GitHub render check and a Colab trial both need the branch pushed.
 
-Decisions 1–13 apply to both courses unless they say otherwise. Decisions that apply to one book only are in sections 5 and 6.
+14. **Students work as an ordinary user, not as root.** Setup creates a user called `student`
+    with home directory `/home/student`, and Colab's terminal logs in as that user. Reasons: paths
+    look like any Linux system; the root directory `/` is not confused with a home directory
+    called `/root`; and file permissions behave as the lesson describes. This supersedes the
+    practical effect of decision 4: the permissions exercise now works and is done, not just
+    shown. Notebook cells still run as root. Both courses use the same user name.
+
+Decisions 1–14 apply to both courses unless they say otherwise. Decisions that apply to one book only are in sections 5 and 6.
 
 ## 3. Design principles
 
@@ -148,9 +155,10 @@ Taken by the maintainer on 2026-12-03.
 - `_quarto.yml`: knitr engine and PDF format removed. The book renders locally with Quarto alone.
 - `.github/workflows/render.yml` and `publish.yml`. The render check passes on GitHub
   (2026-12-03). The publish workflow only runs on `main`, so it has not run.
-- `colab/setup.sh`: installs `nano`, `less` and the manual pages; puts the data in `~/shell_data`
-  with checksums; leaves an existing copy alone unless `SHELLGEN_RESET=1`; makes new terminals
-  start in the home directory instead of `/content`, so the lesson's first `pwd` shows home.
+- `colab/setup.sh`: installs `nano`, `less` and the manual pages; creates the user `student`
+  (decision 14); puts the data in `/home/student/shell_data` with checksums; leaves an existing
+  copy alone unless `SHELLGEN_RESET=1`; makes Colab's terminal log in as `student`, so the
+  lesson's first `pwd` shows `/home/student`.
   The data step was tested locally (first run, re-run, reset, corrupted download). The program
   install passes in CI on a minimised `ubuntu:22.04` container, where it restores `man` from the
   stub that image ships. Not yet run on Colab itself.
@@ -160,11 +168,45 @@ Taken by the maintainer on 2026-12-03.
   checks programs, manual pages, data, re-run, reset and the terminal start directory. Passes on
   GitHub (2026-12-03). Its first run showed that the stub `man` on minimised Ubuntu exits 0
   without finding a page; the script and the check now test for the page file itself.
-- Lesson text and screenshots: untouched, waiting for the Colab trial.
+- `colab/tests/lesson-walkthrough.sh`, run by the same workflow as `student`: runs the lesson's
+  non-interactive commands and checks the results, including that a write-protected directory
+  really refuses `rm`. Its transcript is the source of the example output now in the chapters.
+- Lesson text, edited 2026-12-03:
+  - `intro.qmd`: HPC induction banner removed; MobaXterm, `ssh` and welcome-screen sections
+    replaced by "open the notebook, run setup, open the terminal"; the `mkdir` and `cp -r` steps
+    removed (decision 11); paths and listings updated.
+  - `navigation.qmd`, `organisation.qmd`: paths updated; second `ssh` login replaced by a
+    reminder to re-run setup after a disconnect.
+  - `work-with-files-and-dir.qmd`: permissions section rewritten around real behaviour. The HPC
+    workarounds (`chmod o+w`, "this doesn't work on our system") are gone; `rm` on a
+    write-protected directory is refused. Exercise step 4 is back to the Carpentries original
+    (write-protect the backups), since making them group-readable is a no-op here.
+  - `scripting.qmd`: "No internet on HPC" and the Windows drive mapping removed; downloads run on
+    the remote computer; file transfer described through Colab's file browser.
+
+### Still to check or tidy in the lesson text
+
+- Three wordings describe Colab's screen from memory and need the maintainer's eye: the
+  `Terminal` button "at the bottom left" and the "Run anyway" warning (`intro.qmd` and the
+  notebook), and the file browser steps in `scripting.qmd` (folder icon, going up from `content`,
+  right-click to download or upload).
+- Two example listings are still the HPC's and will differ on Colab: `ls /usr/bin/*.sh` in
+  `work-with-files-and-dir.qmd` and `pw<tab><tab>` in `intro.qmd`. They need the real output
+  pasted from a Colab terminal.
+- `which wget` on Colab is unknown; the text now covers both outcomes. Whether `wget` and `curl`
+  can fetch the lesson's `ftp://ftp.ensemblgenomes.org/…` address from Colab is untested (the
+  address itself answered on 2026-12-03).
+- `scripting.qmd` still shows `images/nano-mobaxterm.png`. `nano` looks the same, but it is a
+  MobaXterm window. A Colab screenshot would be better.
+- Screenshots of the Colab steps (notebook, setup cell, terminal) would help `intro.qmd`. Claude
+  cannot take them.
+- Unused images are left in `images/`: MobaXterm, `ssh`, HPC welcome, password saving, Mac
+  terminal, HPC overview and the Windows drive-mapping steps. See open question 9.
 
 ### At switch-over, for this book
 
-- Change `colab-conversion` to `main` in the notebook's two code cells and in `colab/README.md`.
+- Change `colab-conversion` to `main` in the notebook's two code cells, in `colab/README.md` and
+  in the notebook link in `intro.qmd`.
 - Follow the publishing order in decision 8.
 
 ### To be created
@@ -199,6 +241,20 @@ Not being worked on yet. Recorded here so the parallel session starts from the s
 | `variant-calling.qmd`, IGV | Transfer through the mapped Windows drive | One notebook cell zips the four files and downloads them; the rest of the IGV walkthrough is unchanged |
 | `trimming.qmd` | Adapter file `NexteraPE-PE.fa` used from the working directory | Setup must put it where the lesson expects it |
 | Example output throughout | `/hpc-home/[username]`, `TSL_20`, HPC timings | Rewrite to match Colab |
+
+### Carried over from the shell genomics conversion
+
+- Use the same ordinary user, `student` (decision 14). Students arrive from shell genomics
+  expecting `/home/student`.
+- The terminal logs in with `su - student`, which resets `PATH`. Tools installed for this course
+  must be on the path of a login shell for `student` (for example through `/etc/profile.d/`), not
+  only on root's.
+- `organisation.qmd` in shell genomics has students create `~/dc_workshop` with `docs`, `data` and
+  `results` inside. Setup here puts `dc_workshop` in the home directory too (decision 11), on a
+  fresh machine. Decide whether the two should match.
+- The setup script, the CI check in a minimised `ubuntu:22.04` container and the lesson
+  walk-through test in `tsl-shell-genomics/colab/` are the pattern to follow. Watch for the stub
+  `man` on minimised Ubuntu: it exits 0 without finding a page.
 
 ### Publishing, for this book
 
@@ -327,7 +383,9 @@ free-tier limits and the notebook's wording about the Terminal button and the "R
 4. Draft the setup script and notebook for shell genomics, and the CI check of the setup script.
    Done 2026-12-03; see "Built so far" in section 5.
 5. Maintainer runs the Colab trial; record results in section 8. Done 2026-12-03.
-6. Edit the shell genomics lesson text and screenshots to match what the trial showed.
+6. Edit the shell genomics lesson text and screenshots to match what the trial showed. Text done
+   2026-12-03; screenshots and the items under "Still to check or tidy" remain. The switch to an
+   ordinary user (decision 14) came after the trial, so the trial needs repeating.
 7. Switch-over, in the order given in decision 8, when the maintainer decides.
 8. Parallel session does the equivalent for wrangling genomics, after settling open questions 4–6
    and the two publishing points in section 6.

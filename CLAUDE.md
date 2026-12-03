@@ -45,6 +45,8 @@ A parallel session will do the same conversion in the sibling repo, working from
 | `_quarto.yml` | Book config: chapters, theme, Hypothes.is comments, link to the genomics chatbot |
 | `index.qmd`, `intro.qmd`, `navigation.qmd`, `work-with-files-and-dir.qmd`, `redirection.qmd`, `scripting.qmd`, `organisation.qmd` | The chapters, in book order |
 | `summary.qmd` | Not listed in `_quarto.yml`, so not part of the book |
+| `colab/` | Conversion branch only: the Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
+| `.github/workflows/` | Conversion branch only: render check, publish to `gh-pages`, and a check of the Colab setup |
 | `shell_data/` | The lesson data (104 KB): two FASTQ files, an SRA run table and a hidden file |
 | `images/` | Screenshots, many of them of MobaXterm and the HPC login |
 | `docs/` | The rendered site, committed to git and served by GitHub Pages |
