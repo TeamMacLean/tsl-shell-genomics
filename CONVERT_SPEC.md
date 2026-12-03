@@ -292,6 +292,24 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 | The publish workflow succeeds and Actions may write to the repo | Render and setup checks pass on the pushed branch, so Actions is enabled for the organisation; the publish workflow only runs on `main` and needs write permission, which is unchecked | Decision 7 |
 | A notebook link opens the notebook only; students must run a cell and open the terminal themselves | Expected | Wording of the access instructions |
 
+### Verified by the maintainer's Colab trial, 2026-12-03
+
+Run from the `colab-conversion` branch with `colab/shell_genomics.ipynb`. All eight checks behaved
+as expected:
+
+1. `pwd` in a fresh terminal shows `/root` (so the terminal reads `~/.bashrc`, and home is `/root`).
+2. `ls` and `ls -F shell_data` show the data.
+3. `man ls` shows a real manual page.
+4. Tab completion works for file names and program names.
+5. `history` and `!N` work.
+6. `nano` is usable, including saving and exiting.
+7. `less` is usable, including `/` search.
+8. `ls /usr/bin/*.sh` lists files.
+
+This also confirms the terminal is available on a free account. Rows in the table above that these
+cover are settled; the rest are still open, including the wrangling tools, `samtools tview`, the
+free-tier limits and the notebook's wording about the Terminal button and the "Run anyway" warning.
+
 ## 9. Out of scope
 
 - Any change to what the courses teach beyond what the platform forces.
@@ -308,7 +326,7 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
    publish workflows, and confirm the render check passes on the branch. Done 2026-12-03.
 4. Draft the setup script and notebook for shell genomics, and the CI check of the setup script.
    Done 2026-12-03; see "Built so far" in section 5.
-5. Maintainer runs the Colab trial; record results in section 8.
+5. Maintainer runs the Colab trial; record results in section 8. Done 2026-12-03.
 6. Edit the shell genomics lesson text and screenshots to match what the trial showed.
 7. Switch-over, in the order given in decision 8, when the maintainer decides.
 8. Parallel session does the equivalent for wrangling genomics, after settling open questions 4–6
