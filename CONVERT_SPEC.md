@@ -1,6 +1,7 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
-Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch.
+Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
+(pushed; CI passing; waiting for the maintainer's Colab trial).
 Last updated 2026-12-03.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -145,16 +146,20 @@ Taken by the maintainer on 2026-12-03.
 ### Built so far (on `colab-conversion`, 2026-12-03)
 
 - `_quarto.yml`: knitr engine and PDF format removed. The book renders locally with Quarto alone.
-- `.github/workflows/render.yml` and `publish.yml`. Not yet run: the branch has not been pushed.
+- `.github/workflows/render.yml` and `publish.yml`. The render check passes on GitHub
+  (2026-12-03). The publish workflow only runs on `main`, so it has not run.
 - `colab/setup.sh`: installs `nano`, `less` and the manual pages; puts the data in `~/shell_data`
   with checksums; leaves an existing copy alone unless `SHELLGEN_RESET=1`; makes new terminals
   start in the home directory instead of `/content`, so the lesson's first `pwd` shows home.
   The data step was tested locally (first run, re-run, reset, corrupted download). The program
-  install needs root and `apt-get` and has not been run anywhere yet.
+  install passes in CI on a minimised `ubuntu:22.04` container, where it restores `man` from the
+  stub that image ships. Not yet run on Colab itself.
 - `colab/shell_genomics.ipynb`: setup cell, how to open the terminal, what to do after a
   disconnect, and a reset cell.
 - `.github/workflows/colab-setup.yml`: runs `setup.sh` as root in an `ubuntu:22.04` container and
-  checks programs, manual pages, data, re-run, reset and the terminal start directory. Not yet run.
+  checks programs, manual pages, data, re-run, reset and the terminal start directory. Passes on
+  GitHub (2026-12-03). Its first run showed that the stub `man` on minimised Ubuntu exits 0
+  without finding a page; the script and the check now test for the page file itself.
 - Lesson text and screenshots: untouched, waiting for the Colab trial.
 
 ### At switch-over, for this book
@@ -279,13 +284,12 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 | Free-tier limits: about 12 GB RAM, 90-minute idle timeout, 12-hour maximum | Third-party pages; Google does not publish limits | Session planning |
 | FastQC, Trimmomatic and bwa install from bioconda and run at tolerable speed | Untested | Open question 5 |
 | Size of the four IGV files | Unmeasured; expected small as they come from subsampled reads | Download step |
-| GitHub Actions is enabled for the `TeamMacLean` organisation and workflows may write to the repo | Unchecked; the sibling books are under a personal account | Decision 7: the publish workflow pushes to `gh-pages` |
 | Colab's image is Ubuntu 22.04, minimised the same way as the `ubuntu:22.04` container (manual pages excluded by a dpkg setting) | Recalled | Whether the CI check is a fair stand-in, and whether `setup.sh` restores `man` on Colab |
 | The terminal is opened from a **Terminal** button at the bottom left, and its prompt ends in `#` | Recalled | Wording in the notebook and in `intro.qmd` |
 | Colab's terminal runs an interactive bash that reads `~/.bashrc` | Expected | `setup.sh` relies on it to start terminals in the home directory |
 | "Run anyway" is the warning students see for a notebook loaded from GitHub | Recalled | Wording in the notebook |
 | `ls /usr/bin/*.sh` lists something on Colab | Untested | Example and exercise in `work-with-files-and-dir.qmd` |
-| The three workflows pass on GitHub | Not run; the branch is not pushed | Decisions 7 and 9 |
+| The publish workflow succeeds and Actions may write to the repo | Render and setup checks pass on the pushed branch, so Actions is enabled for the organisation; the publish workflow only runs on `main` and needs write permission, which is unchecked | Decision 7 |
 | A notebook link opens the notebook only; students must run a cell and open the terminal themselves | Expected | Wording of the access instructions |
 
 ## 9. Out of scope
@@ -301,8 +305,7 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 1. Create the conversion branch. Everything below happens there.
 2. Settle open questions 1–3 with the maintainer. Done 2026-12-03.
 3. Shell genomics: drop the PDF format and the knitr engine from `_quarto.yml`, add the render and
-   publish workflows, and confirm the render check passes on the branch. Done except for the
-   check on GitHub, which needs the branch pushed.
+   publish workflows, and confirm the render check passes on the branch. Done 2026-12-03.
 4. Draft the setup script and notebook for shell genomics, and the CI check of the setup script.
    Done 2026-12-03; see "Built so far" in section 5.
 5. Maintainer runs the Colab trial; record results in section 8.
