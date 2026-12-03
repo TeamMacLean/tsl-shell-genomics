@@ -56,29 +56,41 @@ jobs:
           test -f "$(man -w grep)"
           man ls | grep -q "list directory contents"
 
-      - name: Check data
+      - name: Check the course user and data
         run: |
           set -eu
-          diff -r "$GITHUB_WORKSPACE/shell_data" "$HOME/shell_data"
-          test -f "$HOME/shell_data/.hidden/youfoundit.txt"
+          test "$(su - student -c pwd)" = /home/student
+          diff -r "$GITHUB_WORKSPACE/shell_data" /home/student/shell_data
+          test -f /home/student/shell_data/.hidden/youfoundit.txt
+          test "$(stat -c %U /home/student/shell_data/untrimmed_fastq/SRR097977.fastq)" = student
 
       - name: Check a re-run keeps existing work
         run: |
           set -eu
-          echo mine > "$HOME/shell_data/mine.txt"
+          echo mine > /home/student/shell_data/mine.txt
           SHELLGEN_BASE="file://$GITHUB_WORKSPACE" bash colab/setup.sh
-          test -f "$HOME/shell_data/mine.txt"
-          test "$(grep -c 'shell-genomics: start in the home directory' "$HOME/.bashrc")" = 1
+          test -f /home/student/shell_data/mine.txt
+          test "$(grep -c 'shell-genomics: log in as the course user' "$HOME/.bashrc")" = 1
 
       - name: Check a reset gives a fresh copy
         run: |
           set -eu
           SHELLGEN_RESET=1 SHELLGEN_BASE="file://$GITHUB_WORKSPACE" bash colab/setup.sh
-          test ! -e "$HOME/shell_data/mine.txt"
-          diff -r "$GITHUB_WORKSPACE/shell_data" "$HOME/shell_data"
+          test ! -e /home/student/shell_data/mine.txt
+          diff -r "$GITHUB_WORKSPACE/shell_data" /home/student/shell_data
+          test "$(stat -c %U /home/student/shell_data)" = student
 
-      - name: Check new terminals start in the home directory
+      - name: Check an interactive root shell becomes the course user
+        # Colab's terminal starts an interactive root shell; commands typed
+        # into it should run as the course user, in their home directory.
         run: |
           set -eu
           cd /
-          test "$(bash -ic pwd 2>/dev/null)" = "$HOME"
+          test "$(echo whoami | bash -i 2>/dev/null)" = student
+          test "$(echo pwd | bash -i 2>/dev/null)" = /home/student
+
+      - name: Walk through the lesson's commands as the course user
+        run: |
+          set -eu
+          install -m 644 colab/tests/lesson-walkthrough.sh /tmp/lesson-walkthrough.sh
+          su - student -c 'bash /tmp/lesson-walkthrough.sh'

@@ -7,25 +7,43 @@
 # What it does:
 #   1. Makes sure the programs the lesson uses are there: nano, less, and
 #      man with its manual pages (Colab's Ubuntu image ships without them).
-#   2. Puts the lesson data in ~/shell_data.
-#   3. Makes new terminals start in the home directory.
+#   2. Creates an ordinary user, "student", with home directory
+#      /home/student. Colab runs everything as root; an ordinary user gives
+#      the lesson a normal home directory and makes file permissions behave
+#      as they do on any shared computer.
+#   3. Puts the lesson data in /home/student/shell_data.
+#   4. Makes Colab's terminal log in as that user.
 #
-# Safe to re-run. An existing ~/shell_data is left alone, so work is not
+# Safe to re-run. An existing shell_data is left alone, so work is not
 # overwritten; set SHELLGEN_RESET=1 to replace it with a fresh copy.
+#
+# When not run as root (for example, when testing on your own machine) steps
+# 1, 2 and 4 are skipped and the data goes in ~/shell_data.
 #
 # Settings (environment variables), mainly for testing:
 #   SHELLGEN_REF    branch, tag or commit to fetch the data from (default: main)
 #   SHELLGEN_BASE   where to fetch from; overrides SHELLGEN_REF. A file:// URL
 #                   pointing at a checkout of this repo works.
-#   SHELLGEN_DEST   where the data goes (default: ~/shell_data)
+#   SHELLGEN_USER   name of the user to create (default: student)
+#   SHELLGEN_DEST   where the data goes (default: shell_data in that user's
+#                   home directory)
 #   SHELLGEN_RESET  1 to replace an existing copy of the data
 set -euo pipefail
 
 REPO="TeamMacLean/tsl-shell-genomics"
 REF="${SHELLGEN_REF:-main}"
 BASE="${SHELLGEN_BASE:-https://raw.githubusercontent.com/$REPO/$REF}"
-DEST="${SHELLGEN_DEST:-$HOME/shell_data}"
+LEARNER="${SHELLGEN_USER:-student}"
 RESET="${SHELLGEN_RESET:-0}"
+
+if [ "$(id -u)" = "0" ]; then
+  AS_ROOT=1
+  LEARNER_HOME="/home/$LEARNER"
+else
+  AS_ROOT=0
+  LEARNER_HOME="$HOME"
+fi
+DEST="${SHELLGEN_DEST:-$LEARNER_HOME/shell_data}"
 
 # The lesson data: sha256 and path within shell_data/.
 DATA_FILES="\
@@ -62,15 +80,15 @@ man_pages_work() {
 # ---------------------------------------------------------------------------
 install_programs() {
   if man_pages_work && command -v nano >/dev/null 2>&1 && command -v less >/dev/null 2>&1; then
-    echo "[1/3] Programs already installed"
+    echo "[1/4] Programs already installed"
     return
   fi
-  if [ "$(id -u)" != "0" ] || ! command -v apt-get >/dev/null 2>&1; then
-    echo "[1/3] Skipping program install (needs root and apt-get, as on Colab)"
+  if [ "$AS_ROOT" != "1" ] || ! command -v apt-get >/dev/null 2>&1; then
+    echo "[1/4] Skipping program install (needs root and apt-get, as on Colab)"
     return
   fi
 
-  echo "[1/3] Installing nano, less and the manual pages (about a minute)"
+  echo "[1/4] Installing nano, less and the manual pages (about a minute)"
   export DEBIAN_FRONTEND=noninteractive
   local log="$WORK/apt.log"
 
@@ -104,15 +122,31 @@ install_programs() {
 }
 
 # ---------------------------------------------------------------------------
-# 2. Lesson data
+# 2. An ordinary user
+# ---------------------------------------------------------------------------
+create_user() {
+  if [ "$AS_ROOT" != "1" ]; then
+    echo "[2/4] Skipping user creation (not root); using $LEARNER_HOME"
+    return
+  fi
+  if id "$LEARNER" >/dev/null 2>&1; then
+    echo "[2/4] User $LEARNER already exists"
+    return
+  fi
+  echo "[2/4] Creating user $LEARNER"
+  useradd --create-home --home-dir "$LEARNER_HOME" --shell /bin/bash "$LEARNER"
+}
+
+# ---------------------------------------------------------------------------
+# 3. Lesson data
 # ---------------------------------------------------------------------------
 install_data() {
   if [ -e "$DEST" ] && [ "$RESET" != "1" ]; then
-    echo "[2/3] $DEST already exists, leaving it as it is"
+    echo "[3/4] $DEST already exists, leaving it as it is"
     return
   fi
 
-  echo "[2/3] Fetching the lesson data into $DEST"
+  echo "[3/4] Fetching the lesson data into $DEST"
   local stage="$WORK/shell_data" sum path got
   while read -r sum path; do
     mkdir -p "$stage/$(dirname "$path")"
@@ -129,27 +163,42 @@ EOF
   rm -rf "$DEST"
   mkdir -p "$(dirname "$DEST")"
   mv "$stage" "$DEST"
+  if [ "$AS_ROOT" = "1" ]; then
+    chown -R "$LEARNER:$LEARNER" "$DEST"
+  fi
 }
 
 # ---------------------------------------------------------------------------
-# 3. Terminal start directory
+# 4. Terminal logs in as the ordinary user
 # ---------------------------------------------------------------------------
-# Colab's terminal opens in /content. The lesson starts from the home
-# directory, so make new interactive shells start there.
-MARKER="# shell-genomics: start in the home directory"
-configure_shell() {
-  local rc="$HOME/.bashrc"
-  if [ -f "$rc" ] && grep -qF "$MARKER" "$rc"; then
-    echo "[3/3] Terminal already set to start in $HOME"
+# Colab's terminal starts an interactive root shell. Have that shell hand
+# over to a login shell for the ordinary user, which starts in their home
+# directory. Notebook cells are not interactive shells, so they stay root.
+MARKER="# shell-genomics: log in as the course user"
+configure_terminal() {
+  if [ "$AS_ROOT" != "1" ]; then
+    echo "[4/4] Skipping terminal setup (not root)"
     return
   fi
-  echo "[3/3] Setting new terminals to start in $HOME"
-  printf '\n%s\ncase $- in *i*) cd "$HOME" ;; esac\n' "$MARKER" >>"$rc"
+  local rc="$HOME/.bashrc"
+  if [ -f "$rc" ] && grep -qF "$MARKER" "$rc"; then
+    echo "[4/4] Terminal already set to log in as $LEARNER"
+    return
+  fi
+  echo "[4/4] Setting the terminal to log in as $LEARNER"
+  cat >>"$rc" <<RC
+
+$MARKER
+case \$- in
+  *i*) if id "$LEARNER" >/dev/null 2>&1; then exec su - "$LEARNER"; fi ;;
+esac
+RC
 }
 
 install_programs
+create_user
 install_data
-configure_shell
+configure_terminal
 
 echo
 echo "Ready:"
@@ -164,6 +213,9 @@ if man_pages_work; then
   echo "  manual pages  found"
 else
   echo "  manual pages  MISSING"
+fi
+if [ "$AS_ROOT" = "1" ]; then
+  echo "  user  $LEARNER (home directory $LEARNER_HOME)"
 fi
 echo "  data  $DEST"
 echo
