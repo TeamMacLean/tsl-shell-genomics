@@ -1,0 +1,40 @@
+name: Publish book (gh-pages)
+
+# Build the book and push it to the gh-pages branch.
+# Plain Quarto markdown, so this only needs Quarto.
+#
+# Until the GitHub Pages source for this repo is changed from main:/docs to
+# the gh-pages branch (a manual repo setting), the live site keeps serving
+# the committed docs/ folder and this workflow changes nothing readers see.
+# See CONVERT_SPEC.md, decision 8, for the switch-over order.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-gh-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.6.32'
+
+      - name: Render and publish to gh-pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

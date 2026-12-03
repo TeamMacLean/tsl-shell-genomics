@@ -3,7 +3,6 @@ project:
   output-dir: docs
 
 output: html_document
-engine: knitr
 
 book:
   title: "Shell genomics"
@@ -24,8 +23,6 @@ book:
 execute:
   echo: false
 
-jupyter: python3
-
 bibliography: references.bib
 
 format:
@@ -35,8 +32,6 @@ format:
       - text: Introduction to Genomics Chatbot
         href: https://tsl-bioinformatics.shinyapps.io/genomics_chatbot/
         target: _blank
-  pdf:
-    documentclass: scrreprt
 
 comments:
   hypothesis: true
