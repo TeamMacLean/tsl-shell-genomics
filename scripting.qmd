@@ -189,21 +189,19 @@ $ which wget
 
 `which` is a BASH program that looks through everything you have installed, and tells you what folder it is installed to. If it can't find the program you asked for, it returns nothing, i.e. gives you no results.
 
-If a program is installed you will see where, like this:
+On the remote computer you'll get the following output:
 
 ``` bash
 $ which curl
 /usr/bin/curl
 ```
 
-If it is not, you get nothing back, like this:
-
 ``` bash
 $ which wget
-$
+/usr/bin/wget
 ```
 
-Output like this would mean that you have `curl` installed, but not `wget`. Many computers have only one of the two.
+This output means that you have both `curl` and `wget` installed. Many computers have only one of the two. For a program that is not installed, `which` gives you nothing back and you just see the prompt again.
 
 Once you know whether you have `curl` or `wget`, use one of the following commands to download the file:
 

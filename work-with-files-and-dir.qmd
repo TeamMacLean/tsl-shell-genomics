@@ -61,8 +61,10 @@ This command:
 
 ``` bash
 $ ls /usr/bin/*.sh
-/usr/bin/gettext.sh   /usr/bin/rescan-scsi-bus.sh   /usr/bin/source-highlight-esc.sh
-/usr/bin/lesspipe.sh  /usr/bin/setup-nsssysinit.sh  /usr/bin/src-hilite-lesspipe.sh
+/usr/bin/gvmap.sh
+/usr/bin/socat-broker.sh
+/usr/bin/socat-chain.sh
+/usr/bin/socat-mux.sh
 ```
 
 Lists every file in `/usr/bin` that ends in the characters `.sh`. Note that the output displays **full** paths to files, since each result starts with `/`.

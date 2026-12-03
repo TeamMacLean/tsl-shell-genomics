@@ -230,8 +230,10 @@ Tab completion can also fill in the names of programs, which can be useful if yo
 
 ``` bash
 $ pw<tab><tab>
-pwck              pwd               pwhistory_helper  pwmake            pwunconv
-pwconv            pwdx              pw-jack           pwscore
+pwck              pwhistory_helper
+pwconv            pwiz
+pwd               pwmigrate
+pwdx              pwunconv
 ```
 
 Displays the name of every program that starts with `pw`.

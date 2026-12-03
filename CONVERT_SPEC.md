@@ -1,7 +1,8 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(pushed; CI passing; lesson text edited; waiting for a second Colab trial after decision 14).
+(pushed; CI passing; lesson text edited and confirmed by a second Colab trial; screenshots and
+tidying remain).
 Last updated 2026-12-03.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -186,16 +187,10 @@ Taken by the maintainer on 2026-12-03.
 
 ### Still to check or tidy in the lesson text
 
-- Three wordings describe Colab's screen from memory and need the maintainer's eye: the
-  `Terminal` button "at the bottom left" and the "Run anyway" warning (`intro.qmd` and the
-  notebook), and the file browser steps in `scripting.qmd` (folder icon, going up from `content`,
-  right-click to download or upload).
-- Two example listings are still the HPC's and will differ on Colab: `ls /usr/bin/*.sh` in
-  `work-with-files-and-dir.qmd` and `pw<tab><tab>` in `intro.qmd`. They need the real output
-  pasted from a Colab terminal.
-- `which wget` on Colab is unknown; the text now covers both outcomes. Whether `wget` and `curl`
-  can fetch the lesson's `ftp://ftp.ensemblgenomes.org/…` address from Colab is untested (the
-  address itself answered on 2026-12-03).
+- Whether `wget` and `curl` can fetch the lesson's `ftp://ftp.ensemblgenomes.org/…` address from
+  Colab is untested (the address itself answered on 2026-12-03).
+- When the notebook changes, a browser tab that already has it open keeps the old copy. At
+  switch-over, and after any later change, tell students to open the link afresh.
 - `scripting.qmd` still shows `images/nano-mobaxterm.png`. `nano` looks the same, but it is a
   MobaXterm window. A Colab screenshot would be better.
 - Screenshots of the Colab steps (notebook, setup cell, terminal) would help `intro.qmd`. Claude
@@ -366,6 +361,22 @@ This also confirms the terminal is available on a free account. Rows in the tabl
 cover are settled; the rest are still open, including the wrangling tools, `samtools tview`, the
 free-tier limits and the notebook's wording about the Terminal button and the "Run anyway" warning.
 
+### Verified by the maintainer's second Colab trial, 2026-12-03
+
+After decision 14 (ordinary user). Colab needed a new browser session to pick up the changed
+notebook, then loaded normally.
+
+- The terminal logs in as `student`; the prompt is `student@<id>:~$` and `pwd` shows `/home/student`.
+- `history`, `nano`, `less` and `man ls` work as `student`.
+- `chmod -c u-w backup` reports `0775 (rwxrwxr-x) to 0575 (r-xrwxr-x)`, matching the CI
+  transcript, and writing into the directory is then refused with "Permission denied".
+- `which wget` gives `/usr/bin/wget`.
+- Real output of `ls /usr/bin/*.sh` and of `pw` followed by two tabs, now used in the chapters.
+- The descriptions of Colab's screen (Terminal button, "Run anyway", file browser steps) are right.
+
+Not covered by either trial: fetching the lesson's `ftp://ftp.ensemblgenomes.org/…` address with
+`wget` or `curl` from Colab.
+
 ## 9. Out of scope
 
 - Any change to what the courses teach beyond what the platform forces.
@@ -384,8 +395,8 @@ free-tier limits and the notebook's wording about the Terminal button and the "R
    Done 2026-12-03; see "Built so far" in section 5.
 5. Maintainer runs the Colab trial; record results in section 8. Done 2026-12-03.
 6. Edit the shell genomics lesson text and screenshots to match what the trial showed. Text done
-   2026-12-03; screenshots and the items under "Still to check or tidy" remain. The switch to an
-   ordinary user (decision 14) came after the trial, so the trial needs repeating.
+   2026-12-03 and confirmed by a second trial; screenshots and the items under "Still to check
+   or tidy" remain.
 7. Switch-over, in the order given in decision 8, when the maintainer decides.
 8. Parallel session does the equivalent for wrangling genomics, after settling open questions 4–6
    and the two publishing points in section 6.
