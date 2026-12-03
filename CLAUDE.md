@@ -18,7 +18,8 @@ each year by qualified Carpentries trainers at TSL.
 The course currently runs on the NBI HPC. It is being converted to run in Google Colab so that no
 HPC accounts are needed. **`CONVERT_SPEC.md` is the source of truth** for the goal, the decisions
 taken, the open questions and what has and has not been verified. Read it before doing anything on
-the conversion.
+the conversion. Its first section, "Where we are, and what the next session picks up", says what
+to do next.
 
 A parallel session will do the same conversion in the sibling repo, working from a copy of
 `CONVERT_SPEC.md`. This session works in this repo only. Do not edit the sibling repo from here.
@@ -44,13 +45,12 @@ A parallel session will do the same conversion in the sibling repo, working from
 |---|---|
 | `_quarto.yml` | Book config: chapters, theme, Hypothes.is comments, link to the genomics chatbot |
 | `index.qmd`, `intro.qmd`, `navigation.qmd`, `work-with-files-and-dir.qmd`, `redirection.qmd`, `scripting.qmd`, `organisation.qmd` | The chapters, in book order |
-| `summary.qmd` | Not listed in `_quarto.yml`, so not part of the book |
 | `colab/` | Conversion branch only: the Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
 | `.github/workflows/` | Conversion branch only: render check, publish to `gh-pages`, and a check of the Colab setup |
 | `shell_data/` | The lesson data (104 KB): two FASTQ files, an SRA run table and a hidden file |
 | `images/` | Screenshots, many of them of MobaXterm and the HPC login |
 | `docs/` | The rendered site, committed to git and served by GitHub Pages |
-| `renv/`, `renv.lock`, `.Rprofile` | R environment for the knitr engine |
+| `renv/`, `renv.lock`, `.Rprofile`, `summary.qmd` | On `main` only: R environment for the knitr engine and an unused page. Removed on the conversion branch |
 
 ## Building
 
@@ -74,7 +74,7 @@ decisions 7–9 and section 5):
 Other facts:
 
 - Code blocks in the chapters are illustrative (` ``` bash ` with a `$ ` prompt). No chapter
-  executes code at render time. The only R chunk is in `summary.qmd`, which is not in the book.
+  executes code at render time.
 - Quarto 1.6.32 is installed locally and is the version the sibling books pin in CI.
 - `_quarto.yml` is listed in `.gitignore` but is tracked, so the ignore entry has no effect.
 

@@ -1,8 +1,8 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(pushed; CI passing; lesson text edited and confirmed by a second Colab trial; screenshots and
-tidying remain).
+(pushed; CI passing; lesson text edited and confirmed on Colab; screenshots and switch-over
+remain). See "Where we are" below.
 Last updated 2026-12-03.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -15,6 +15,32 @@ This spec covers two repositories. A copy lives in each, and each is converted b
 **This copy belongs to: `tsl-shell-genomics`.** A session works only in its own repo. Sections 1–4
 and 7–8 are shared; keep them identical in both copies and tell the maintainer when one changes so
 the other can be updated.
+
+## Where we are, and what the next session picks up
+
+Written 2026-12-03 at the end of the first working session on `tsl-shell-genomics`.
+
+**Done for shell genomics**, all on the `colab-conversion` branch, pushed, CI passing: the Colab
+setup script and notebook, the ordinary `student` user, the CI checks, the publishing workflows,
+the lesson text, and removal of leftover files. Two Colab trials by the maintainer confirmed it
+works. `main` and the live site are untouched.
+
+**Next session, in order:**
+
+1. **Screenshots**, which the maintainer is taking. Wanted:
+   - for `intro.qmd`, "How to access the remote computer": the notebook open in Colab, the setup
+     cell after it has printed `Ready`, and the terminal panel open with the `student@…:~$` prompt;
+   - for `scripting.qmd`: `nano` open in the Colab terminal, to replace
+     `images/nano-mobaxterm.png` (then delete that file);
+   - optionally for `scripting.qmd`: Colab's file browser showing `/home/student`.
+   Put them in `images/`, add them to the chapters with alt text, and render.
+2. **Decide open questions** that still matter for this book: 7 (students without a usable Google
+   account), 11 (switch-over timing, and whether to keep the delivered version reachable) and
+   12 (quizzes).
+3. **Switch-over**, when the maintainer says: see "At switch-over, for this book" in section 5 and
+   decision 8.
+
+**Not started:** wrangling genomics (section 6), in its own repo and session.
 
 ## 1. Goal
 
@@ -187,16 +213,16 @@ Taken by the maintainer on 2026-12-03.
 
 ### Still to check or tidy in the lesson text
 
-- Whether `wget` and `curl` can fetch the lesson's `ftp://ftp.ensemblgenomes.org/…` address from
-  Colab is untested (the address itself answered on 2026-12-03).
+- The lesson's `curl -O ftp://…` alternative has not been tried on Colab; the `wget` line works.
 - When the notebook changes, a browser tab that already has it open keeps the old copy. At
   switch-over, and after any later change, tell students to open the link afresh.
 - `scripting.qmd` still shows `images/nano-mobaxterm.png`. `nano` looks the same, but it is a
   MobaXterm window. A Colab screenshot would be better.
 - Screenshots of the Colab steps (notebook, setup cell, terminal) would help `intro.qmd`. Claude
   cannot take them.
-- Unused images are left in `images/`: MobaXterm, `ssh`, HPC welcome, password saving, Mac
-  terminal, HPC overview and the Windows drive-mapping steps. See open question 9.
+- Four images that were already unused on `main` are still in `images/`: `computer03.png`,
+  `computer04.png`, `desktop.png` and `network02.png`. `cover.png` at the top level is unused too.
+  They were not part of the conversion, so they were left alone.
 
 ### At switch-over, for this book
 
@@ -309,9 +335,9 @@ For the maintainer. None blocks the others.
    switched off. Is a fallback needed?
 8. **`wget`/`curl` section in `scripting.qmd`.** Keep as a live exercise now that there is
    internet? The Ensembl FTP address in the lesson has not been checked.
-9. **Leftovers once R and the PDF are gone** (shell genomics). Remove `renv/`, `renv.lock`,
-   `.Rprofile`, `summary.qmd` and the committed `index.pdf`/`.tex`/`.aux`/`.log`/`.toc`, or leave
-   them? The `.Rproj` file is harmless if the book is edited in RStudio.
+9. Settled 2026-12-03: leftovers removed from shell genomics on the branch. That is `renv/`,
+   `renv.lock`, `.Rprofile`, `summary.qmd`, the committed `index.pdf`/`.tex`/`.aux`/`.log`/`.toc`,
+   and the HPC, MobaXterm, `ssh` and drive-mapping images. The `.Rproj` file stays.
 10. **Trialling from a branch.** Colab can open a notebook from any branch of a public GitHub
     repo, so the trial runs from the conversion branch once it is pushed (decisions 10 and 13).
 11. **Switch-over timing.** The order of steps is decided (decision 8). Still open: when the
@@ -374,8 +400,9 @@ notebook, then loaded normally.
 - Real output of `ls /usr/bin/*.sh` and of `pw` followed by two tabs, now used in the chapters.
 - The descriptions of Colab's screen (Terminal button, "Run anyway", file browser steps) are right.
 
-Not covered by either trial: fetching the lesson's `ftp://ftp.ensemblgenomes.org/…` address with
-`wget` or `curl` from Colab.
+Later the same day the maintainer ran the lesson's `wget ftp://ftp.ensemblgenomes.org/…` line in
+the Colab terminal: the 8 MB file downloaded in about a second. The `curl -O` alternative was not
+tried.
 
 ## 9. Out of scope
 
