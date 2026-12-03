@@ -1,0 +1,81 @@
+name: Check Colab setup script
+
+# Runs colab/setup.sh as root in a minimised Ubuntu container and checks that
+# the programs and data the lesson needs are in place afterwards. This is a
+# stand-in for Colab, not Colab itself: it catches a broken script, not
+# changes in how Colab's terminal behaves.
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['colab/**', 'shell_data/**', '.github/workflows/colab-setup.yml']
+  push:
+    branches-ignore: [main, gh-pages]
+    paths: ['colab/**', 'shell_data/**', '.github/workflows/colab-setup.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: colab-setup-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    container: ubuntu:22.04
+    steps:
+      - name: Install what Colab already has
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl ca-certificates
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Confirm the container starts without manual pages
+        run: |
+          if man -w ls >/dev/null 2>&1; then
+            echo "::warning::This image already has manual pages, so the restore step is not being exercised."
+          fi
+
+      - name: Run setup
+        run: SHELLGEN_BASE="file://$GITHUB_WORKSPACE" bash colab/setup.sh
+
+      - name: Check programs and manual pages
+        run: |
+          set -eu
+          for prog in bash nano less man grep wc head tail; do
+            command -v "$prog"
+          done
+          man -w ls
+          man -w grep
+          man ls | grep -q "list directory contents"
+
+      - name: Check data
+        run: |
+          set -eu
+          diff -r "$GITHUB_WORKSPACE/shell_data" "$HOME/shell_data"
+          test -f "$HOME/shell_data/.hidden/youfoundit.txt"
+
+      - name: Check a re-run keeps existing work
+        run: |
+          set -eu
+          echo mine > "$HOME/shell_data/mine.txt"
+          SHELLGEN_BASE="file://$GITHUB_WORKSPACE" bash colab/setup.sh
+          test -f "$HOME/shell_data/mine.txt"
+          test "$(grep -c 'shell-genomics: start in the home directory' "$HOME/.bashrc")" = 1
+
+      - name: Check a reset gives a fresh copy
+        run: |
+          set -eu
+          SHELLGEN_RESET=1 SHELLGEN_BASE="file://$GITHUB_WORKSPACE" bash colab/setup.sh
+          test ! -e "$HOME/shell_data/mine.txt"
+          diff -r "$GITHUB_WORKSPACE/shell_data" "$HOME/shell_data"
+
+      - name: Check new terminals start in the home directory
+        run: |
+          set -eu
+          cd /
+          test "$(bash -ic pwd 2>/dev/null)" = "$HOME"

@@ -142,12 +142,29 @@ Taken by the maintainer on 2026-12-03.
   which is not in the book. CI therefore needs only Quarto, as in `database_skills`. This is for
   this book only; other books do need R.
 
+### Built so far (on `colab-conversion`, 2026-12-03)
+
+- `_quarto.yml`: knitr engine and PDF format removed. The book renders locally with Quarto alone.
+- `.github/workflows/render.yml` and `publish.yml`. Not yet run: the branch has not been pushed.
+- `colab/setup.sh`: installs `nano`, `less` and the manual pages; puts the data in `~/shell_data`
+  with checksums; leaves an existing copy alone unless `SHELLGEN_RESET=1`; makes new terminals
+  start in the home directory instead of `/content`, so the lesson's first `pwd` shows home.
+  The data step was tested locally (first run, re-run, reset, corrupted download). The program
+  install needs root and `apt-get` and has not been run anywhere yet.
+- `colab/shell_genomics.ipynb`: setup cell, how to open the terminal, what to do after a
+  disconnect, and a reset cell.
+- `.github/workflows/colab-setup.yml`: runs `setup.sh` as root in an `ubuntu:22.04` container and
+  checks programs, manual pages, data, re-run, reset and the terminal start directory. Not yet run.
+- Lesson text and screenshots: untouched, waiting for the Colab trial.
+
+### At switch-over, for this book
+
+- Change `colab-conversion` to `main` in the notebook's two code cells and in `colab/README.md`.
+- Follow the publishing order in decision 8.
+
 ### To be created
 
-- `colab/setup.sh` and `colab/shell_genomics.ipynb` (decision 10).
-- A link from the book to the notebook.
-- `.github/workflows/render.yml` and `publish.yml`, modelled on those in `database_skills`
-  (Quarto only, version pinned), adjusted for `main` as the branch name.
+- A link from the book to the notebook, as part of the lesson text edits.
 
 ## 6. Wrangling genomics (`tsl-wrangling-genomics`)
 
@@ -263,6 +280,12 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 | FastQC, Trimmomatic and bwa install from bioconda and run at tolerable speed | Untested | Open question 5 |
 | Size of the four IGV files | Unmeasured; expected small as they come from subsampled reads | Download step |
 | GitHub Actions is enabled for the `TeamMacLean` organisation and workflows may write to the repo | Unchecked; the sibling books are under a personal account | Decision 7: the publish workflow pushes to `gh-pages` |
+| Colab's image is Ubuntu 22.04, minimised the same way as the `ubuntu:22.04` container (manual pages excluded by a dpkg setting) | Recalled | Whether the CI check is a fair stand-in, and whether `setup.sh` restores `man` on Colab |
+| The terminal is opened from a **Terminal** button at the bottom left, and its prompt ends in `#` | Recalled | Wording in the notebook and in `intro.qmd` |
+| Colab's terminal runs an interactive bash that reads `~/.bashrc` | Expected | `setup.sh` relies on it to start terminals in the home directory |
+| "Run anyway" is the warning students see for a notebook loaded from GitHub | Recalled | Wording in the notebook |
+| `ls /usr/bin/*.sh` lists something on Colab | Untested | Example and exercise in `work-with-files-and-dir.qmd` |
+| The three workflows pass on GitHub | Not run; the branch is not pushed | Decisions 7 and 9 |
 | A notebook link opens the notebook only; students must run a cell and open the terminal themselves | Expected | Wording of the access instructions |
 
 ## 9. Out of scope
@@ -278,8 +301,10 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 1. Create the conversion branch. Everything below happens there.
 2. Settle open questions 1–3 with the maintainer. Done 2026-12-03.
 3. Shell genomics: drop the PDF format and the knitr engine from `_quarto.yml`, add the render and
-   publish workflows, and confirm the render check passes on the branch.
+   publish workflows, and confirm the render check passes on the branch. Done except for the
+   check on GitHub, which needs the branch pushed.
 4. Draft the setup script and notebook for shell genomics, and the CI check of the setup script.
+   Done 2026-12-03; see "Built so far" in section 5.
 5. Maintainer runs the Colab trial; record results in section 8.
 6. Edit the shell genomics lesson text and screenshots to match what the trial showed.
 7. Switch-over, in the order given in decision 8, when the maintainer decides.
