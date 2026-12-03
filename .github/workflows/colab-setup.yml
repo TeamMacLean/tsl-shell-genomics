@@ -36,8 +36,11 @@ jobs:
 
       - name: Confirm the container starts without manual pages
         run: |
-          if man -w ls >/dev/null 2>&1; then
+          # A stub `man` exits 0 without finding anything, so test for the page file.
+          if [ -f "$(man -w ls 2>/dev/null)" ]; then
             echo "::warning::This image already has manual pages, so the restore step is not being exercised."
+          else
+            echo "No manual pages yet, as expected."
           fi
 
       - name: Run setup
@@ -49,8 +52,8 @@ jobs:
           for prog in bash nano less man grep wc head tail; do
             command -v "$prog"
           done
-          man -w ls
-          man -w grep
+          test -f "$(man -w ls)"
+          test -f "$(man -w grep)"
           man ls | grep -q "list directory contents"
 
       - name: Check data

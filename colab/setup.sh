@@ -45,8 +45,16 @@ sha256() {
   fi
 }
 
+# True only if `man` can locate real page files. Minimised Ubuntu images ship
+# a stub `man` that prints a notice and exits 0, so the exit status alone
+# proves nothing.
 man_pages_work() {
-  command -v man >/dev/null 2>&1 && man -w ls >/dev/null 2>&1 && man -w grep >/dev/null 2>&1
+  local page
+  command -v man >/dev/null 2>&1 || return 1
+  for topic in ls grep; do
+    page=$(man -w "$topic" 2>/dev/null) || return 1
+    [ -f "$page" ] || return 1
+  done
 }
 
 # ---------------------------------------------------------------------------
