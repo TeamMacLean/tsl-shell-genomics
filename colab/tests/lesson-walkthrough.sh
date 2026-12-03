@@ -78,7 +78,6 @@ cp SRR098026.fastq SRR098026-backup.fastq
 cp SRR097977.fastq SRR097977-backup.fastq
 mkdir backup
 mv ./*-backup.fastq backup
-show chmod -c go+r backup/SRR097977-backup.fastq backup/SRR098026-backup.fastq
 show chmod -c -w backup/SRR097977-backup.fastq backup/SRR098026-backup.fastq
 show ls -l backup
 chmod u+w backup/*-backup.fastq
@@ -89,7 +88,8 @@ show grep -c NNNNNNNNNN SRR098026.fastq
 grep -B1 -A2 NNNNNNNNNN SRR098026.fastq > bad_reads.txt
 show wc -l bad_reads.txt
 expect "bad reads line count" "537" "$(wc -l < bad_reads.txt | tr -d ' ')"
-grep -B1 -A2 NNNNNNNNNN SRR097977.fastq >> bad_reads.txt
+# grep exits 1 when nothing matches, which is not an error here.
+grep -B1 -A2 NNNNNNNNNN SRR097977.fastq >> bad_reads.txt || true
 show wc -l bad_reads.txt
 for filename in *.fastq; do
   name=$(basename "$filename" .fastq)
