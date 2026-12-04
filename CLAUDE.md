@@ -13,13 +13,13 @@ each year by qualified Carpentries trainers at TSL.
 - Sibling course, taught straight after this one: `TeamMacLean/tsl-wrangling-genomics`
 - Start page linking all the MSc books: `danmaclean/data_science`
 
-## Current work: removing the HPC dependency
+## The Colab conversion
 
-The course currently runs on the NBI HPC. It is being converted to run in Google Colab so that no
-HPC accounts are needed. **`CONVERT_SPEC.md` is the source of truth** for the goal, the decisions
-taken, the open questions and what has and has not been verified. Read it before doing anything on
-the conversion. Its first section, "Where we are, and what the next session picks up", says what
-to do next.
+Until 2026 the course ran on the NBI HPC. It was converted to run in Google Colab, so that no HPC
+accounts are needed, and the converted course replaced the delivered one on `main` on 2026-12-04.
+The delivered version is tagged `delivered-2026`. **`CONVERT_SPEC.md` is the source of truth** for
+the goal, the decisions taken, the open questions and what has and has not been verified. Its
+first section, "Where we are, and what the next session picks up", says what remains.
 
 A parallel session will do the same conversion in the sibling repo, working from a copy of
 `CONVERT_SPEC.md`. This session works in this repo only. Do not edit the sibling repo from here.
@@ -45,31 +45,23 @@ A parallel session will do the same conversion in the sibling repo, working from
 |---|---|
 | `_quarto.yml` | Book config: chapters, theme, Hypothes.is comments, link to the genomics chatbot |
 | `index.qmd`, `intro.qmd`, `navigation.qmd`, `work-with-files-and-dir.qmd`, `redirection.qmd`, `scripting.qmd`, `organisation.qmd` | The chapters, in book order |
-| `colab/` | Conversion branch only: the Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
-| `.github/workflows/` | Conversion branch only: render check, publish to `gh-pages`, and a check of the Colab setup |
+| `colab/` | The Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
+| `.github/workflows/` | Render check, publish to `gh-pages`, and a check of the Colab setup |
 | `shell_data/` | The lesson data (104 KB): two FASTQ files, an SRA run table and a hidden file |
-| `images/` | Screenshots, many of them of MobaXterm and the HPC login |
-| `docs/` | The rendered site, committed to git and served by GitHub Pages |
-| `renv/`, `renv.lock`, `.Rprofile`, `summary.qmd` | On `main` only: R environment for the knitr engine and an unused page. Removed on the conversion branch |
+| `images/` | Screenshots of the Colab steps, and some older unused images |
 
 ## Building
 
-**On `main`, as delivered:** `quarto render` writes the site to `docs/`, which is committed and
-pushed by hand. There is no CI. `_quarto.yml` sets `engine: knitr` and declares a PDF format as
-well as HTML.
+Since 2026-12-04 (see `CONVERT_SPEC.md`, decisions 7–9 and section 5), this book publishes the
+same way as `danmaclean/database_skills` and `danmaclean/intro_to_stats`:
 
-**Target, decided 2026-12-03 and to be built on the conversion branch** (see `CONVERT_SPEC.md`,
-decisions 7–9 and section 5):
-
-- The same publishing convention as `danmaclean/database_skills` and `danmaclean/intro_to_stats`:
-  a workflow that renders on every pull request and non-main push and fails on any error, and one
-  that renders on push to `main` and publishes to `gh-pages`. `docs/` leaves git.
-- HTML only. The PDF format is dropped.
-- Plain markdown rendering, no R: `engine: knitr` comes out of `_quarto.yml`, so CI needs only
-  Quarto. This applies to this book only; other books do need R.
-- At switch-over the order matters, because Pages serves `docs/` from `main` until the maintainer
-  changes the Pages source in the repo settings: merge with `docs/` still present, let `gh-pages`
-  build, change the setting, then delete `docs/`.
+- `render.yml` renders on every pull request and non-main push and fails on any error.
+- `publish.yml` renders on push to `main` and publishes to the `gh-pages` branch, which GitHub
+  Pages serves. The rendered site is not in git.
+- `colab-setup.yml` runs `colab/setup.sh` and the lesson walk-through in an Ubuntu container.
+- HTML only, plain markdown, no R: CI needs only Quarto. This applies to this book only; other
+  books do need R.
+- Locally, `quarto render` writes to `_book/`, which is ignored.
 
 Other facts:
 
@@ -80,10 +72,9 @@ Other facts:
 
 ## Git
 
-- **All conversion work happens on a branch, never on `main`.** The course has just been delivered
-  and people may still be referring to the published site. GitHub Pages serves `docs/` from
-  `main`, so anything merged or pushed to `main` changes what they see. `main` stays as delivered
-  until the maintainer says the converted course is ready to replace it.
-- For the same reason, do not re-render `docs/` on `main`.
-- The conversion branch is `colab-conversion`. Commit there locally in small steps; push only
-  when the maintainer says (decided 2026-12-03).
+- **A push to `main` changes the live site** within a few minutes, through the publish workflow.
+  Work on a branch, let the render check pass, and merge or push to `main` only when the
+  maintainer says.
+- Commit locally in small steps; push only when the maintainer says (decided 2026-12-03).
+- `gh` in this clone resolves to the `upstream` repo by default. Pass
+  `-R TeamMacLean/tsl-shell-genomics`.

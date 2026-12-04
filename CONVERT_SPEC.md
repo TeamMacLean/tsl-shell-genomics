@@ -1,8 +1,8 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(switch-over under way on 2026-12-04: merged to `main` and `gh-pages` built; the Pages source
-change and the removal of `docs/` remain). See "Where we are" below.
+(shell genomics switched over on 2026-12-04: the live site is the converted book, published
+from `gh-pages`). See "Where we are" below.
 Last updated 2026-12-04.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -43,13 +43,23 @@ works. `main` and the live site are untouched.
     addresses; the live site still serves the delivered version from `main:/docs`, which is
     unchanged from the tag.
 
-**Next:**
+- Switch-over, second part:
+  - The maintainer changed the Pages source to `gh-pages`. Checked: the live site serves the
+    converted `intro.html`, with the screenshots and the `main` notebook link.
+  - `docs/` deleted from git. `output-dir: docs` removed from `_quarto.yml`, so a local
+    `quarto render` writes to `_book/`, which is ignored.
 
-1. **The maintainer changes the GitHub Pages source** from `main` `/docs` to `gh-pages` `/`
-   (repo Settings, Pages).
-2. Check the live site shows the converted book, then delete `docs/` from `main` (decision 8).
-3. A Colab run from the `main` notebook has not been done yet. Students should open the link
-   afresh, because an open tab keeps the old notebook.
+**The shell genomics conversion is complete.** From now on every push to `main` republishes the
+live site.
+
+**Remaining, none urgent:**
+
+1. A Colab run from the `main` notebook has not been done. The script is the one trialled on
+   2026-12-03 with only the branch name changed. Students should open the link afresh, because
+   an open tab keeps the old notebook.
+2. The items under "Still to check or tidy in the lesson text" in section 5.
+3. The `colab-conversion` branch still exists on GitHub and can be deleted when the maintainer
+   likes.
 
 Working note: `gh` in this clone resolves to the `upstream` repo by default. Pass
 `-R TeamMacLean/tsl-shell-genomics`.

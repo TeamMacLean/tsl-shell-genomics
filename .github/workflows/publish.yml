@@ -3,10 +3,9 @@ name: Publish book (gh-pages)
 # Build the book and push it to the gh-pages branch.
 # Plain Quarto markdown, so this only needs Quarto.
 #
-# Until the GitHub Pages source for this repo is changed from main:/docs to
-# the gh-pages branch (a manual repo setting), the live site keeps serving
-# the committed docs/ folder and this workflow changes nothing readers see.
-# See CONVERT_SPEC.md, decision 8, for the switch-over order.
+# GitHub Pages serves the gh-pages branch (repo Settings, Pages), so every
+# push to main changes the live site once this workflow has finished.
+# The gh-pages branch must already exist: quarto publish will not create it.
 
 on:
   workflow_dispatch:
