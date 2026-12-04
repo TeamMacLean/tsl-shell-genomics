@@ -43,7 +43,7 @@ A parallel session will do the same conversion in the sibling repo, working from
 
 | Path | What it is |
 |---|---|
-| `_quarto.yml` | Book config: chapters, theme, Hypothes.is comments, link to the genomics chatbot |
+| `_quarto.yml` | Book config: chapters, theme, Hypothes.is comments |
 | `index.qmd`, `intro.qmd`, `navigation.qmd`, `work-with-files-and-dir.qmd`, `redirection.qmd`, `scripting.qmd`, `organisation.qmd` | The chapters, in book order |
 | `colab/` | The Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
 | `.github/workflows/` | Render check, publish to `gh-pages`, and a check of the Colab setup |
