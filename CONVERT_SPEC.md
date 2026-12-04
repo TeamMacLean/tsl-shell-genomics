@@ -1,9 +1,9 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(pushed; CI passing; lesson text edited and confirmed on Colab; screenshots and switch-over
-remain). See "Where we are" below.
-Last updated 2026-12-03.
+(lesson text and screenshots done; switch-over remains and is approved for 2026-12-04). See
+"Where we are" below.
+Last updated 2026-12-04.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
 
@@ -25,20 +25,19 @@ setup script and notebook, the ordinary `student` user, the CI checks, the publi
 the lesson text, and removal of leftover files. Two Colab trials by the maintainer confirmed it
 works. `main` and the live site are untouched.
 
-**Next session, in order:**
+**Done 2026-12-04**, committed locally on `colab-conversion`, not yet pushed:
 
-1. **Screenshots**, which the maintainer is taking. Wanted:
-   - for `intro.qmd`, "How to access the remote computer": the notebook open in Colab, the setup
-     cell after it has printed `Ready`, and the terminal panel open with the `student@…:~$` prompt;
-   - for `scripting.qmd`: `nano` open in the Colab terminal, to replace
-     `images/nano-mobaxterm.png` (then delete that file);
-   - optionally for `scripting.qmd`: Colab's file browser showing `/home/student`.
-   Put them in `images/`, add them to the chapters with alt text, and render.
-2. **Decide open questions** that still matter for this book: 7 (students without a usable Google
-   account), 11 (switch-over timing, and whether to keep the delivered version reachable) and
-   12 (quizzes).
-3. **Switch-over**, when the maintainer says: see "At switch-over, for this book" in section 5 and
-   decision 8.
+- Screenshots from the maintainer added to `intro.qmd` (notebook, setup cell showing `Ready`,
+  terminal panel) and `scripting.qmd` (`nano` in the Colab terminal), each with alt text.
+  `images/nano-mobaxterm.png` deleted. The book renders locally. The file-browser screenshot was
+  skipped. The screenshots show the `colab-conversion` address in the setup cell; the maintainer
+  chose to leave that.
+- Open questions 7, 11 (timing) and 12 decided; see section 7.
+
+**Next:**
+
+1. **Switch-over.** The maintainer approved doing it on 2026-12-04. See "At switch-over, for this
+   book" in section 5 and decision 8. Still to answer: whether to tag the delivered version first.
 
 **Not started:** wrangling genomics (section 6), in its own repo and session.
 
@@ -216,10 +215,6 @@ Taken by the maintainer on 2026-12-03.
 - The lesson's `curl -O ftp://…` alternative has not been tried on Colab; the `wget` line works.
 - When the notebook changes, a browser tab that already has it open keeps the old copy. At
   switch-over, and after any later change, tell students to open the link afresh.
-- `scripting.qmd` still shows `images/nano-mobaxterm.png`. `nano` looks the same, but it is a
-  MobaXterm window. A Colab screenshot would be better.
-- Screenshots of the Colab steps (notebook, setup cell, terminal) would help `intro.qmd`. Claude
-  cannot take them.
 - Four images that were already unused on `main` are still in `images/`: `computer03.png`,
   `computer04.png`, `desktop.png` and `network02.png`. `cover.png` at the top level is unused too.
   They were not part of the conversion, so they were left alone.
@@ -331,8 +326,9 @@ For the maintainer. None blocks the others.
    in section 8. If subsampled, the data needs a public home (Zenodo, for example).
 6. **Tool versions.** Match the HPC versions the lesson shows (some are old: bwa 0.7.5,
    samtools 1.9) or use current ones and update the example output.
-7. **Students without a usable Google account**, including institutional accounts with Colab
-   switched off. Is a fallback needed?
+7. Settled 2026-12-04: no separate fallback. As in `database_skills`, the book tells students who
+   would rather not use a personal Google account to sign up for one with their institutional
+   email address. The sentence is in `intro.qmd`. Wrangling should use the same wording.
 8. **`wget`/`curl` section in `scripting.qmd`.** Keep as a live exercise now that there is
    internet? The Ensembl FTP address in the lesson has not been checked.
 9. Settled 2026-12-03: leftovers removed from shell genomics on the branch. That is `renv/`,
@@ -340,11 +336,12 @@ For the maintainer. None blocks the others.
    and the HPC, MobaXterm, `ssh` and drive-mapping images. The `.Rproj` file stays.
 10. **Trialling from a branch.** Colab can open a notebook from any branch of a public GitHub
     repo, so the trial runs from the conversion branch once it is pushed (decisions 10 and 13).
-11. **Switch-over timing.** The order of steps is decided (decision 8). Still open: when the
-    converted course replaces the delivered one on `main`, and whether the delivered version
-    should be kept reachable (a tag, for example).
-12. **Quizzes.** Add `naquiz` self-check questions, as in the upgraded sibling books? Out of scope
-    unless asked.
+11. **Switch-over timing.** The order of steps is decided (decision 8). Settled 2026-12-04 for
+    shell genomics: the maintainer approved switching over on 2026-12-04, while the students are
+    occupied elsewhere. Still open: whether the delivered version should be kept reachable (a
+    tag, for example).
+12. Settled 2026-12-04: no `naquiz`. The books keep the Carpentries-style drop-down exercises and
+    solutions, to stay in step with the Carpentries lessons.
 
 ## 8. Not yet verified
 
@@ -422,8 +419,8 @@ tried.
    Done 2026-12-03; see "Built so far" in section 5.
 5. Maintainer runs the Colab trial; record results in section 8. Done 2026-12-03.
 6. Edit the shell genomics lesson text and screenshots to match what the trial showed. Text done
-   2026-12-03 and confirmed by a second trial; screenshots and the items under "Still to check
-   or tidy" remain.
+   2026-12-03 and confirmed by a second trial; screenshots done 2026-12-04. The items under
+   "Still to check or tidy" remain.
 7. Switch-over, in the order given in decision 8, when the maintainer decides.
 8. Parallel session does the equivalent for wrangling genomics, after settling open questions 4–6
    and the two publishing points in section 6.

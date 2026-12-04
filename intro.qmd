@@ -59,11 +59,19 @@ When we say a 'remote computer', we are talking about a computer that is not the
 
 We will learn the basics of the shell by manipulating some data files. We will also be using several bioinformatic packages in later lessons and installing all of the software would take up even more time. A 'ready-to-go' computer allows us to focus on learning.
 
-The remote computer is provided by [Google Colab](https://colab.research.google.com/), a free service that lends you a Linux computer for a few hours at a time. You need a Google account to use it.
+The remote computer is provided by [Google Colab](https://colab.research.google.com/), a free service that lends you a Linux computer for a few hours at a time. You need a Google account to use it. If you would rather not use a personal one, you can sign up with your institutional email address.
 
 1.  Open the [course notebook](https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/colab-conversion/colab/shell_genomics.ipynb){target="_blank"}. Sign in with your Google account if you are asked to.
+
+    ![](images/ipynb_in_colab.png){fig-alt="The course notebook open in Google Colab. Below a short introduction is a heading, 1. Run the setup, with a code cell under it, then a heading, 2. Open the terminal. A Terminal button is at the bottom left of the window."}
+
 2.  Run the setup cell by clicking its play button. Colab may warn you that the notebook was not written by Google: choose "Run anyway". Setup takes about a minute and is finished when you see the word `Ready`.
+
+    ![](images/ready.png){fig-alt="The setup cell after it has run. A green tick is beside the cell, and its output lists four numbered steps followed by the word Ready and a list of the programs and data that were found."}
+
 3.  Click `Terminal` at the bottom left of the Colab window.
+
+    ![](images/terminal.png){fig-alt="The Colab window with a Terminal panel open on the right-hand side, beside the notebook. The panel shows a prompt that starts with the word student, followed by a cursor."}
 
 A panel opens containing the terminal. You are now logged in to the remote computer, as a user called `student`.
 
