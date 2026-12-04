@@ -1,8 +1,8 @@
 # Conversion spec: moving the shell and wrangling genomics courses off the HPC
 
 Status: approach agreed; shell genomics build in progress on the `colab-conversion` branch
-(lesson text and screenshots done; switch-over remains and is approved for 2026-12-04). See
-"Where we are" below.
+(switch-over under way on 2026-12-04: merged to `main` and `gh-pages` built; the Pages source
+change and the removal of `docs/` remain). See "Where we are" below.
 Last updated 2026-12-04.
 
 This spec covers two repositories. A copy lives in each, and each is converted by its own session.
@@ -25,19 +25,34 @@ setup script and notebook, the ordinary `student` user, the CI checks, the publi
 the lesson text, and removal of leftover files. Two Colab trials by the maintainer confirmed it
 works. `main` and the live site are untouched.
 
-**Done 2026-12-04**, committed locally on `colab-conversion`, not yet pushed:
+**Done 2026-12-04:**
 
 - Screenshots from the maintainer added to `intro.qmd` (notebook, setup cell showing `Ready`,
   terminal panel) and `scripting.qmd` (`nano` in the Colab terminal), each with alt text.
-  `images/nano-mobaxterm.png` deleted. The book renders locally. The file-browser screenshot was
-  skipped. The screenshots show the `colab-conversion` address in the setup cell; the maintainer
-  chose to leave that.
-- Open questions 7, 11 (timing) and 12 decided; see section 7.
+  `images/nano-mobaxterm.png` deleted. The file-browser screenshot was skipped. The screenshots
+  show the `colab-conversion` address in the setup cell; the maintainer chose to leave that.
+- Open questions 7, 11 and 12 decided; see section 7.
+- Switch-over, first part:
+  - The delivered version is tagged `delivered-2026` (commit `6592ded`) and the tag is pushed.
+  - The notebook's two cells, `colab/README.md` and the link in `intro.qmd` now name `main`.
+  - Both checks passed on the branch, then `main` was fast-forwarded to it (`5d4e6d6`).
+  - The publish workflow failed on its first run: `quarto publish gh-pages` refuses to run when
+    the remote has no `gh-pages` branch. An empty `gh-pages` branch was pushed and the workflow
+    re-run by hand; it then succeeded. `gh-pages` holds the converted book.
+  - Checked afterwards: `setup.sh`, the notebook and the data are reachable at their `main`
+    addresses; the live site still serves the delivered version from `main:/docs`, which is
+    unchanged from the tag.
 
 **Next:**
 
-1. **Switch-over.** The maintainer approved doing it on 2026-12-04. See "At switch-over, for this
-   book" in section 5 and decision 8. Still to answer: whether to tag the delivered version first.
+1. **The maintainer changes the GitHub Pages source** from `main` `/docs` to `gh-pages` `/`
+   (repo Settings, Pages).
+2. Check the live site shows the converted book, then delete `docs/` from `main` (decision 8).
+3. A Colab run from the `main` notebook has not been done yet. Students should open the link
+   afresh, because an open tab keeps the old notebook.
+
+Working note: `gh` in this clone resolves to the `upstream` repo by default. Pass
+`-R TeamMacLean/tsl-shell-genomics`.
 
 **Not started:** wrangling genomics (section 6), in its own repo and session.
 
@@ -222,8 +237,9 @@ Taken by the maintainer on 2026-12-03.
 ### At switch-over, for this book
 
 - Change `colab-conversion` to `main` in the notebook's two code cells, in `colab/README.md` and
-  in the notebook link in `intro.qmd`.
-- Follow the publishing order in decision 8.
+  in the notebook link in `intro.qmd`. Done 2026-12-04.
+- Follow the publishing order in decision 8. Merge and `gh-pages` build done 2026-12-04; the
+  publish workflow ran successfully on `main` with write permission.
 
 ### To be created
 
@@ -271,6 +287,8 @@ Not being worked on yet. Recorded here so the parallel session starts from the s
 - The setup script, the CI check in a minimised `ubuntu:22.04` container and the lesson
   walk-through test in `tsl-shell-genomics/colab/` are the pattern to follow. Watch for the stub
   `man` on minimised Ubuntu: it exits 0 without finding a page.
+- The publish workflow cannot create `gh-pages` itself. Push an empty `gh-pages` branch before the
+  first merge to `main`, or the first publish run fails (found 2026-12-04).
 
 ### Publishing, for this book
 
@@ -336,10 +354,10 @@ For the maintainer. None blocks the others.
    and the HPC, MobaXterm, `ssh` and drive-mapping images. The `.Rproj` file stays.
 10. **Trialling from a branch.** Colab can open a notebook from any branch of a public GitHub
     repo, so the trial runs from the conversion branch once it is pushed (decisions 10 and 13).
-11. **Switch-over timing.** The order of steps is decided (decision 8). Settled 2026-12-04 for
-    shell genomics: the maintainer approved switching over on 2026-12-04, while the students are
-    occupied elsewhere. Still open: whether the delivered version should be kept reachable (a
-    tag, for example).
+11. Settled 2026-12-04 for shell genomics: the maintainer approved switching over on 2026-12-04,
+    while the students are occupied elsewhere, and asked for the delivered version to be tagged
+    (`delivered-2026`). The tag keeps the source and its rendered `docs/`; it does not keep the
+    old site online.
 12. Settled 2026-12-04: no `naquiz`. The books keep the Carpentries-style drop-down exercises and
     solutions, to stay in step with the Carpentries lessons.
 
@@ -363,7 +381,6 @@ To be settled by a trial on a free Colab machine, run by the maintainer.
 | Colab's terminal runs an interactive bash that reads `~/.bashrc` | Expected | `setup.sh` relies on it to start terminals in the home directory |
 | "Run anyway" is the warning students see for a notebook loaded from GitHub | Recalled | Wording in the notebook |
 | `ls /usr/bin/*.sh` lists something on Colab | Untested | Example and exercise in `work-with-files-and-dir.qmd` |
-| The publish workflow succeeds and Actions may write to the repo | Render and setup checks pass on the pushed branch, so Actions is enabled for the organisation; the publish workflow only runs on `main` and needs write permission, which is unchecked | Decision 7 |
 | A notebook link opens the notebook only; students must run a cell and open the terminal themselves | Expected | Wording of the access instructions |
 
 ### Verified by the maintainer's Colab trial, 2026-12-03
