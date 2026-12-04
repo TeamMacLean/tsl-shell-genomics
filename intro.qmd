@@ -61,7 +61,7 @@ We will learn the basics of the shell by manipulating some data files. We will a
 
 The remote computer is provided by [Google Colab](https://colab.research.google.com/), a free service that lends you a Linux computer for a few hours at a time. You need a Google account to use it. If you would rather not use a personal one, you can sign up with your institutional email address.
 
-1.  Open the [course notebook](https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/colab-conversion/colab/shell_genomics.ipynb){target="_blank"}. Sign in with your Google account if you are asked to.
+1.  Open the [course notebook](https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/main/colab/shell_genomics.ipynb){target="_blank"}. Sign in with your Google account if you are asked to.
 
     ![](images/ipynb_in_colab.png){fig-alt="The course notebook open in Google Colab. Below a short introduction is a heading, 1. Run the setup, with a code cell under it, then a heading, 2. Open the terminal. A Terminal button is at the bottom left of the window."}
 

@@ -10,12 +10,13 @@ Colab's terminal.
 | `tests/lesson-walkthrough.sh` | Runs the lesson's non-interactive commands as `student` and checks the results. Its transcript is the source for the example output in the chapters |
 
 Open the notebook in Colab:
-<https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/colab-conversion/colab/shell_genomics.ipynb>
+<https://colab.research.google.com/github/TeamMacLean/tsl-shell-genomics/blob/main/colab/shell_genomics.ipynb>
 
 ## The branch name appears in three places
 
-While this work is on the `colab-conversion` branch, that name is in the link above and in both
-code cells of the notebook. All three change to `main` at switch-over.
+The branch name, `main`, is in the link above and in both code cells of the notebook. To trial a
+change from another branch, change all three to that branch's name, and change them back before
+merging.
 
 ## Testing
 
