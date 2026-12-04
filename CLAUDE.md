@@ -48,7 +48,7 @@ A parallel session will do the same conversion in the sibling repo, working from
 | `colab/` | The Colab notebook, `setup.sh`, and a test that walks through the lesson's commands |
 | `.github/workflows/` | Render check, publish to `gh-pages`, and a check of the Colab setup |
 | `shell_data/` | The lesson data (104 KB): two FASTQ files, an SRA run table and a hidden file |
-| `images/` | Screenshots of the Colab steps, and some older unused images |
+| `images/` | Screenshots of the Colab steps |
 
 ## Building
 

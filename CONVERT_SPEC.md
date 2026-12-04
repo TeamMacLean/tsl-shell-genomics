@@ -52,14 +52,16 @@ works. `main` and the live site are untouched.
 **The shell genomics conversion is complete.** From now on every push to `main` republishes the
 live site.
 
-**Remaining, none urgent:**
+- Closing off, the same day:
+  - The maintainer ran the notebook from the live link on `main`: it works.
+  - The five images that were already unused before the conversion were deleted
+    (`computer03.png`, `computer04.png`, `desktop.png`, `network02.png`, `cover.png`).
+  - The `colab-conversion` branch was deleted, locally and on GitHub, once `main` held
+    everything on it.
 
-1. A Colab run from the `main` notebook has not been done. The script is the one trialled on
-   2026-12-03 with only the branch name changed. Students should open the link afresh, because
-   an open tab keeps the old notebook.
-2. The items under "Still to check or tidy in the lesson text" in section 5.
-3. The `colab-conversion` branch still exists on GitHub and can be deleted when the maintainer
-   likes.
+**Nothing remains for shell genomics.** One thing to remember: when the notebook changes, a
+browser tab that already has it open keeps the old copy, so tell students to open the link
+afresh.
 
 Working note: `gh` in this clone resolves to the `upstream` repo by default. Pass
 `-R TeamMacLean/tsl-shell-genomics`.
@@ -235,14 +237,10 @@ Taken by the maintainer on 2026-12-03.
   - `scripting.qmd`: "No internet on HPC" and the Windows drive mapping removed; downloads run on
     the remote computer; file transfer described through Colab's file browser.
 
-### Still to check or tidy in the lesson text
+### Left untested, by decision
 
-- The lesson's `curl -O ftp://…` alternative has not been tried on Colab; the `wget` line works.
-- When the notebook changes, a browser tab that already has it open keeps the old copy. At
-  switch-over, and after any later change, tell students to open the link afresh.
-- Four images that were already unused on `main` are still in `images/`: `computer03.png`,
-  `computer04.png`, `desktop.png` and `network02.png`. `cover.png` at the top level is unused too.
-  They were not part of the conversion, so they were left alone.
+- The lesson's `curl -O ftp://…` alternative has not been run on Colab; the `wget` line has. The
+  maintainer judged on 2026-12-04 that no trial is needed: it will work if the address is right.
 
 ### At switch-over, for this book
 
@@ -357,8 +355,9 @@ For the maintainer. None blocks the others.
 7. Settled 2026-12-04: no separate fallback. As in `database_skills`, the book tells students who
    would rather not use a personal Google account to sign up for one with their institutional
    email address. The sentence is in `intro.qmd`. Wrangling should use the same wording.
-8. **`wget`/`curl` section in `scripting.qmd`.** Keep as a live exercise now that there is
-   internet? The Ensembl FTP address in the lesson has not been checked.
+8. Settled: the `wget`/`curl` section in `scripting.qmd` stays, and its commands run for real on
+   Colab. The `wget` line with the Ensembl FTP address was run by the maintainer on 2026-12-03.
+   The `curl -O` alternative is left untested (maintainer, 2026-12-04).
 9. Settled 2026-12-03: leftovers removed from shell genomics on the branch. That is `renv/`,
    `renv.lock`, `.Rprofile`, `summary.qmd`, the committed `index.pdf`/`.tex`/`.aux`/`.log`/`.toc`,
    and the HPC, MobaXterm, `ssh` and drive-mapping images. The `.Rproj` file stays.
